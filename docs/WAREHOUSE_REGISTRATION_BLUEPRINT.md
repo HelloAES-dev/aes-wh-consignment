@@ -104,6 +104,26 @@ updated_by
 
 ## ERP and master-data dependency
 
+The current `MASTER : Stock By Lot` sheet has these exact headers:
+
+```text
+Product Code
+Product Name
+Unit
+Lot No.
+Created Date
+Input Amount
+Ref Code
+Location
+Remaining
+```
+
+Map `Lot No.` to the scanned lot and resolve `Product Code` and
+`Product Name` from the matching stock record. Read values by header name,
+preserve leading zeros in product codes, and handle multiple rows for one
+lot without silently choosing an arbitrary row. This stock lookup alone does
+not establish which customer or ERP loan owns the consignment.
+
 The raw ERP export must be cleaned before it becomes operational reference
 data. Do not let the browser search the raw file or trust customer/product
 values typed by a worker.

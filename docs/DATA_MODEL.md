@@ -222,17 +222,26 @@ same request cannot append a second log row or repeat the inventory transition.
 
 ### Sheet: `MASTER : Stock By Lot`
 
-The current stock-by-lot master has these columns:
+The current stock-by-lot master has these exact headers, in this order:
 
 ```text
-รหัสสินค้า
-ชื่อสินค้า
-เลข Lot
-วันที่รับเข้า
-จำนวนรับเข้า
-จำนวนคงเหลือ
-อายุสินค้า
+Product Code
+Product Name
+Unit
+Lot No.
+Created Date
+Input Amount
+Ref Code
+Location
+Remaining
 ```
+
+Warehouse lookups should map these headers by name rather than fixed column
+position. `Lot No.` identifies the scanned lot; `Product Code` and
+`Product Name` provide its product identity. Product codes such as `000001`
+must remain text so leading zeros are preserved. A lot may have multiple
+stock rows for different locations or references, so the warehouse lookup
+must handle more than one matching row without arbitrarily choosing one.
 
 ### Sheet: `MASTER : Customer`
 
