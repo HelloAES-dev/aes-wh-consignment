@@ -84,7 +84,7 @@ function getWithdrawalConsignmentStructure(spreadsheet) {
     CONFIG.CONSIGNMENT_SHEET_NAME,
     [
       'consignment_item_id',
-      'ord_num',
+      'abr_num',
       'customer_id',
       'customer_name_snapshot',
       'lot_num',
@@ -107,7 +107,7 @@ function getWithdrawalLogStructure(spreadsheet) {
       'client_request_id',
       'withdrawal_batch_id',
       'consignment_item_id',
-      'ord_num',
+      'abr_num',
       'customer_id',
       'customer_name_snapshot',
       'lot_num',
@@ -242,7 +242,7 @@ function createWithdrawalConsignmentItem(row, columns, rowNumber) {
     consignment_item_id: String(
       row[columns.consignment_item_id] || ''
     ).trim(),
-    ord_num: String(row[columns.ord_num] || '').trim(),
+    abr_num: String(row[columns.abr_num] || '').trim(),
     customer_id: String(row[columns.customer_id] || '').trim(),
     customer_name_snapshot: String(
       row[columns.customer_name_snapshot] || ''
@@ -342,7 +342,7 @@ function createWithdrawalRecordFromRow(row, columns, rowNumber) {
     consignment_item_id: String(
       row[columns.consignment_item_id] || ''
     ).trim(),
-    ord_num: String(row[columns.ord_num] || '').trim(),
+    abr_num: String(row[columns.abr_num] || '').trim(),
     customer_id: String(row[columns.customer_id] || '').trim(),
     customer_name_snapshot: String(
       row[columns.customer_name_snapshot] || ''

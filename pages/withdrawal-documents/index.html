@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>เอกสารการเบิกสินค้า | AES VMI SYSTEM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="documents.css">
+</head>
+<body>
+  <main class="print-app">
+    <header class="screen-controls">
+      <a href="../withdrawal/">← กลับหน้าเบิกสินค้า</a>
+      <h1>เอกสารการเบิกสินค้า</h1>
+      <p id="documentStatus" role="status">กำลังโหลดเอกสาร...</p>
+      <div id="documentControls" class="document-controls" hidden>
+        <button type="button" data-document="withdrawal">เอกสารยืนยันการเบิกสินค้า</button>
+        <button type="button" data-document="warranty">เอกสารการรับประกัน</button>
+        <button id="printButton" type="button">พิมพ์เอกสารที่เลือก</button>
+      </div>
+    </header>
+
+    <!-- Only this article is visible in print mode. Values are inserted as text. -->
+    <article id="paper" class="paper" hidden>
+      <header class="paper-header">
+        <div class="company-block">
+          <img class="company-logo" src="../../assets/aes-logo-transparent.png" alt="AES">
+          <div class="company-details">
+            <strong>บริษัท เอ.อี.เอส.เอ็นเตอร์ไพรส์เซส จำกัด</strong>
+            <small>222/70 ถนนราชพฤกษ์ แขวงบางจาก เขตภาษีเจริญ กรุงเทพมหานคร 10160</small>
+            <small>เลขประจำตัวผู้เสียภาษี 0105562158956</small>
+          </div>
+        </div>
+        <h2 id="documentTitle"></h2>
+      </header>
+
+      <section class="metadata" aria-label="ข้อมูลลูกค้าและเอกสาร">
+        <dl>
+          <div><dt>ชื่อลูกค้า</dt><dd id="customerName"></dd></div>
+          <div><dt>ที่อยู่ลูกค้า</dt><dd id="customerAddress"></dd></div>
+          <div><dt>บัญชีผู้เบิกสินค้า</dt><dd id="withdrawnByEmail"></dd></div>
+        </dl>
+        <dl>
+          <div><dt>วันที่</dt><dd id="withdrawalDate"></dd></div>
+          <div><dt>เลขที่เอกสาร</dt><dd id="abrNumber"></dd></div>
+        </dl>
+      </section>
+
+      <table class="product-table">
+        <thead><tr id="tableHead"></tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+
+      <footer class="signature-row">
+        <div><span class="signature-line"></span><strong>ผู้เบิกสินค้า</strong><small>วันที่ ....../....../......</small></div>
+        <div><span class="signature-line"></span><strong>ผู้รับสินค้า</strong><small>วันที่ ....../....../......</small></div>
+      </footer>
+    </article>
+  </main>
+  <script src="../../assets/app-config.js"></script>
+  <script src="../../assets/auth-session.js"></script>
+  <script src="documents.js"></script>
+</body>
+</html>

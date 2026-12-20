@@ -34,6 +34,7 @@ const userInterface = {
   successCard: getElementById('successCard'),
   successMessage: getElementById('successMessage'),
   productSummary: getElementById('productSummary'),
+  printDocumentsLink: getElementById('printDocumentsLink'),
   nextBatchButton: getElementById('nextBatchButton')
 };
 
@@ -118,6 +119,7 @@ function startWithdrawalBatch() {
   userInterface.accessCard.classList.add('hidden');
   userInterface.withdrawalApplication.classList.remove('hidden');
   userInterface.successCard.classList.add('hidden');
+  userInterface.printDocumentsLink.classList.add('hidden');
   userInterface.submissionRetryPanel.classList.add('hidden');
   setOperationStatus(userInterface.scanStatus, '');
   setOperationStatus(userInterface.submissionStatus, '');
@@ -667,6 +669,11 @@ async function submitPendingBatch() {
 
 function showSubmissionSuccess(result) {
   const batch = result.batch || {};
+  if (batch.withdrawal_batch_id) {
+    userInterface.printDocumentsLink.href =
+      `../withdrawal-documents/?batch=${encodeURIComponent(batch.withdrawal_batch_id)}`;
+    userInterface.printDocumentsLink.classList.remove('hidden');
+  }
   userInterface.successMessage.textContent =
     `บันทึก ${batch.item_count || draftItems.size} เส้นแล้ว ` +
     'สามารถนำสินค้าไปใช้งานได้';

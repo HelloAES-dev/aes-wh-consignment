@@ -42,6 +42,12 @@ photo
 
 The email and customer identity are displayed as read-only values from the authenticated account.
 
+After a successful submission, a print link opens a read-only A4 preview with
+two document choices: `เอกสารยืนยันการเบิกสินค้า` and
+`เอกสารการรับประกัน`. Only the selected paper prints. The customer block uses
+the current master address; both papers share the ABR number, email, and
+serial-level product rows. Signatures are `ผู้เบิกสินค้า` and `ผู้รับสินค้า`.
+
 The implemented mobile workflow verifies each scanned serial with the backend
 before adding it to the draft batch. Selecting or taking a photo automatically
 resizes it, converts it to JPEG, and uploads it. The final submit button remains

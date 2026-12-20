@@ -51,6 +51,9 @@ Warehouse shipment
   authorization yet.
 - Google Chat receives one grouped summary notification per withdrawal batch;
   photos and serial-level details remain in the authenticated Admin page.
+- A submitted withdrawal can open read-only A4 withdrawal and warranty
+  documents. Their ABR reference comes from `abr_num` in the inventory and
+  withdrawal sheets; the current customer address comes from the master.
 
 Required Apps Script properties:
 
@@ -133,6 +136,7 @@ script.js
 pages/
 ├── receiving/
 ├── withdrawal/       # Scan, photo upload, and batch submission
+├── withdrawal-documents/ # Read-only withdrawal and warranty papers
 ├── admin-accounts/
 └── admin-erp/        # Pending withdrawal queue and ERP confirmation
 ```
@@ -158,6 +162,7 @@ backend/
 ├── ChatService.js          # Grouped Google Chat notification and audit state
 ├── ReceivingService.js     # Consignment receiving workflow
 ├── WithdrawalService.js    # Customer withdrawal workflow
+├── WithdrawalDocumentService.js # Authorized print data for both papers
 ├── SheetRepository.js      # Google Sheets access and row mapping
 ├── DriveService.js         # Withdrawal-photo validation
 └── CoreUtils.js            # Shared request, response, and value helpers

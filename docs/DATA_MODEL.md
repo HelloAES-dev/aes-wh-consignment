@@ -58,7 +58,7 @@ One row represents one physical consigned tire.
 
 ```text
 consignment_item_id
-ord_num
+abr_num
 customer_id
 customer_name_snapshot
 lot_num
@@ -93,6 +93,9 @@ The existing `shipped_at` column is retained for compatibility with the
 current sheet layout, but the first version does not require a user to populate
 it or to confirm dispatch manually.
 
+The `abr_num` header replaces the former `ord_num` header. Both the inventory
+and withdrawal-log sheets must use the new header before deploying this code.
+
 `serial_num` is normalized to uppercase and must contain exactly 10 English
 letters or digits. Letter and digit positions may vary, and either type may
 appear alone. Examples: `D001000955` and `TN05200154`.
@@ -106,7 +109,7 @@ withdrawal_id
 client_request_id
 withdrawal_batch_id
 consignment_item_id
-ord_num
+abr_num
 customer_id
 customer_name_snapshot
 lot_num
@@ -158,6 +161,11 @@ withdrawing them again.
 The existing `approved_by_user_id`, `approved_by_email`, and `approved_at`
 columns are retained for this ERP-confirmation event. No additional approval
 columns are required for the first version.
+
+`abr_num` is copied from the consignment item when the withdrawal is submitted.
+The withdrawal confirmation and warranty papers share this reference and the
+`withdrawal_batch_id`. Customer address is read from the current
+`MASTER : Customer` row when the papers are opened.
 
 Recommended `photo_upload_status` values:
 

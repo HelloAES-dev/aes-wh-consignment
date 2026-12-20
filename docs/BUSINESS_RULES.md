@@ -47,7 +47,8 @@ The backend is authoritative. The browser may collect input, but it must not dec
 3. The backend obtains the email from the verified Google ID token.
 4. The backend maps the email to `CONFIG : อีเมลที่ได้รับสิทธิ์`.
 5. The backend confirms that the serial belongs to that customer.
-6. The backend pulls ORD, lot, and product values from the consignment record.
+6. The backend pulls ABR, lot, and product values from the consignment record.
+
 7. The photo is uploaded to the company Drive or Shared Drive.
 8. The photo must upload successfully before the final withdrawal submission.
    The backend verifies that it is an image in the configured company
@@ -73,6 +74,19 @@ The backend is authoritative. The browser may collect input, but it must not dec
     withdrawal.
 18. The batch is all-or-nothing: if any serial, ownership, status, or photo
     validation fails, no inventory row changes to `WITHDRAWN`.
+
+## Withdrawal and warranty papers
+
+1. A customer may open both papers immediately after a successful `SUBMITTED`
+   withdrawal, without waiting for Admin ERP confirmation.
+2. The backend reads the saved withdrawal batch and authorizes every row against
+   the signed-in customer's ID before returning document data.
+3. Both papers display the same `abr_num` and the current customer-master
+   address. Printing does not update any Sheet row.
+4. Each serial is listed once. Product code and name appear on the first
+   serial row in each product group.
+5. The warranty starts on the Bangkok withdrawal date and ends five calendar
+   years later. A 29 February start ends on 1 March in a non-leap end year.
 
 ## Google Chat order notification
 

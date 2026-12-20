@@ -127,7 +127,7 @@ function createWithdrawalLookupFailure(serialNumber, code, message) {
 function createWithdrawalItemForClient(item) {
   return {
     consignment_item_id: item.consignment_item_id,
-    ord_num: item.ord_num,
+    abr_num: item.abr_num,
     customer_id: item.customer_id,
     customer_name_snapshot: item.customer_name_snapshot,
     lot_num: item.lot_num,
@@ -434,7 +434,7 @@ function createWithdrawalRecords(
       client_request_id: request.client_request_id,
       withdrawal_batch_id: request.withdrawal_batch_id,
       consignment_item_id: item.consignment_item_id,
-      ord_num: item.ord_num,
+      abr_num: item.abr_num,
       customer_id: item.customer_id,
       customer_name_snapshot: item.customer_name_snapshot,
       lot_num: item.lot_num,

@@ -140,6 +140,16 @@ approval remain open tests.
 | ACC-014 | Admin selects no permission | Frontend and backend reject request | NOT_RUN |
 | ACC-015 | Admin selects withdrawal and receiving | Both permissions are stored on one email row | NOT_RUN |
 
+## Withdrawal documents
+
+| ID | Scenario | Expected result | Status |
+|---|---|---|---|
+| DOC-001 | Submitted customer opens print link | Two authenticated A4 previews use the saved batch | NOT_RUN |
+| DOC-002 | Another customer opens the batch URL | Backend denies document data | NOT_RUN |
+| DOC-003 | Several serials share one product | Code and name appear once; every serial appears | NOT_RUN |
+| DOC-004 | 29 February withdrawal | Five-year warranty ends on 1 March | NOT_RUN |
+| DOC-005 | Print either paper | Only selected paper prints; Sheet rows remain unchanged | NOT_RUN |
+
 ## Reliability
 
 | ID | Scenario | Expected result | Status |

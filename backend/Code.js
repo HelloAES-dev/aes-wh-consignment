@@ -166,6 +166,11 @@ function doPost(event) {
           return submitWithdrawalBatch(payload, authorizedUser);
         });
 
+      case 'getWithdrawalDocuments':
+        return handleWithdrawalAction(authorizedUser, function () {
+          return getWithdrawalDocuments(payload, authorizedUser);
+        });
+
       case 'lookupWithdrawalSerial':
         return handleWithdrawalAction(authorizedUser, function () {
           return lookupWithdrawalSerial(payload, authorizedUser);

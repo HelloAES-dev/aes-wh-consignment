@@ -1,0 +1,234 @@
+/* App controls remain outside the printable A4 paper. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #eceff2;
+  color: #171717;
+  font-family: Kanit, sans-serif;
+}
+
+.print-app {
+  padding: 20px;
+}
+
+.screen-controls {
+  max-width: 190mm;
+  margin: 0 auto 18px;
+}
+
+.screen-controls a {
+  color: #1767b5;
+}
+
+.screen-controls h1 {
+  margin: 10px 0 0;
+}
+
+.document-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.document-controls[hidden],
+.paper[hidden] {
+  display: none;
+}
+
+button {
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid #aab2ba;
+  border-radius: 6px;
+  background: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+button[aria-pressed="true"],
+#printButton {
+  color: white;
+  background: #1767b5;
+  border-color: #1767b5;
+}
+
+/* Printed content follows the existing AES paper family. */
+.paper {
+  width: 190mm;
+  min-height: 277mm;
+  margin: auto;
+  padding: 8mm;
+  background: white;
+  font: 14pt Sarabun, sans-serif;
+  box-shadow: 0 4px 20px #0002;
+}
+
+.paper-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10mm;
+  padding-bottom: 4mm;
+  border-bottom: 1px solid #333;
+}
+
+.company-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 3mm;
+}
+
+.company-logo {
+  width: 15mm;
+  height: 15mm;
+  object-fit: contain;
+}
+
+.company-details {
+  display: grid;
+}
+
+.company-details strong {
+  font-size: 16pt;
+}
+
+.company-details small {
+  font-size: 10pt;
+}
+
+.paper-header h2 {
+  margin: 0;
+  font-size: 19pt;
+  text-align: right;
+}
+
+.metadata {
+  display: grid;
+  grid-template-columns: 56% 44%;
+  margin: 4mm 0;
+}
+
+.metadata dl {
+  margin: 0;
+  padding-right: 4mm;
+}
+
+.metadata dl + dl {
+  padding-left: 4mm;
+  border-left: 1px solid #777;
+}
+
+.metadata dl div {
+  display: grid;
+  grid-template-columns: 32mm minmax(0, 1fr);
+  gap: 2mm;
+}
+
+.metadata dt {
+  font-weight: 700;
+}
+
+.metadata dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.product-table th,
+.product-table td {
+  padding: 1.5mm;
+  text-align: left;
+  vertical-align: top;
+  border-left: 1px solid #666;
+  border-right: 1px solid #666;
+  overflow-wrap: anywhere;
+}
+
+.product-table thead {
+  display: table-header-group;
+}
+
+.product-table th {
+  font-size: 11pt;
+  background: #f1f1f1;
+  border-top: 1px solid #666;
+  border-bottom: 1px solid #666;
+  print-color-adjust: exact;
+}
+
+.product-table tbody tr:last-child td {
+  border-bottom: 1px solid #666;
+}
+
+.product-table tr {
+  break-inside: avoid;
+}
+
+.signature-row {
+  display: flex;
+  justify-content: space-around;
+  gap: 12mm;
+  margin-top: 35mm;
+  break-inside: avoid;
+}
+
+.signature-row div {
+  display: grid;
+  min-width: 55mm;
+  text-align: center;
+  font-size: 11pt;
+}
+
+.signature-line {
+  height: 12mm;
+  border-bottom: 1px solid #555;
+}
+
+.signature-row small {
+  font-size: 10pt;
+}
+
+@media (max-width: 760px) {
+  .print-app {
+    overflow-x: auto;
+  }
+
+  .screen-controls {
+    min-width: 190mm;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+@media print {
+  body {
+    background: white;
+  }
+
+  .print-app {
+    padding: 0;
+    overflow: visible;
+  }
+
+  .screen-controls {
+    display: none;
+  }
+
+  .paper {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+}
