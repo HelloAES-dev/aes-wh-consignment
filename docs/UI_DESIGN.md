@@ -44,7 +44,9 @@ The email and customer identity are displayed as read-only values from the authe
 
 After a successful submission, a print link opens a read-only A4 preview with
 two document choices: `เอกสารยืนยันการเบิกสินค้า` and
-`เอกสารการรับประกัน`. Only the selected paper prints. The customer block uses
+`เอกสารยืนยันการรับประกัน`. The top-right titles break after
+`เอกสารยืนยัน`. Both product tables use 12 pt text and vertical dividers
+without horizontal rules. Only the selected paper prints. The customer block uses
 the current master address; both papers share the ABR number, email, and
 serial-level product rows. Signatures are `ผู้เบิกสินค้า` and `ผู้รับสินค้า`.
 

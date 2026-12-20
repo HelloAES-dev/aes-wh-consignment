@@ -79,8 +79,8 @@ function renderDocument() {
 
   const isWarranty = selectedDocument === 'warranty';
   documentElements.title.textContent = isWarranty
-    ? 'เอกสารการรับประกัน'
-    : 'เอกสารยืนยันการเบิกสินค้า';
+    ? 'เอกสารยืนยัน\nการรับประกัน'
+    : 'เอกสารยืนยัน\nการเบิกสินค้า';
   documentElements.customerName.textContent = displayValue(documentData.customer_name);
   documentElements.customerAddress.textContent = displayValue(documentData.customer_address);
   documentElements.email.textContent = displayValue(documentData.withdrawn_by_email);

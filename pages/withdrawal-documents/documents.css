@@ -103,6 +103,7 @@ button[aria-pressed="true"],
   margin: 0;
   font-size: 19pt;
   text-align: right;
+  white-space: pre-line;
 }
 
 .metadata {
@@ -145,6 +146,7 @@ button[aria-pressed="true"],
 .product-table th,
 .product-table td {
   padding: 1.5mm;
+  font-size: 12pt;
   text-align: left;
   vertical-align: top;
   border-left: 1px solid #666;
@@ -157,15 +159,8 @@ button[aria-pressed="true"],
 }
 
 .product-table th {
-  font-size: 11pt;
   background: #f1f1f1;
-  border-top: 1px solid #666;
-  border-bottom: 1px solid #666;
   print-color-adjust: exact;
-}
-
-.product-table tbody tr:last-child td {
-  border-bottom: 1px solid #666;
 }
 
 .product-table tr {
