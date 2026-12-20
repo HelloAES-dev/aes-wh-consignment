@@ -160,7 +160,13 @@ button[aria-pressed="true"],
 
 .product-table th {
   background: #f1f1f1;
+  border-top: 1px solid #666;
+  border-bottom: 1px solid #666;
   print-color-adjust: exact;
+}
+
+.product-table tbody tr:last-child td {
+  border-bottom: 1px solid #666;
 }
 
 .product-table tr {
