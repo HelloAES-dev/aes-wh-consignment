@@ -52,7 +52,7 @@ test('both papers repeat product identity for every serial', () => {
       customer_address: '123 Main Road',
       withdrawn_by_email: 'buyer@example.com',
       withdrawal_date: '2026-12-24',
-      warranty_end_date: '2031-12-24',
+      warranty_end_date: '2031-12-23',
       abr_num: 'ABR12345678',
       items: [
         { product_code: '000123', product_name: 'Tire A', serial_num: 'AB12345678' },
@@ -68,6 +68,7 @@ test('both papers repeat product identity for every serial', () => {
   assert.equal(rows[0].children[0].textContent, '000123');
   assert.equal(rows[1].children[0].textContent, '000123');
   assert.equal(rows[1].children[1].textContent, 'Tire A');
+  assert.equal(rows[1].children[5].textContent, '23/12/2031');
 
   vm.runInContext("selectedDocument = 'withdrawal'; renderDocument();", context);
   rows = elements.get('tableBody').children;

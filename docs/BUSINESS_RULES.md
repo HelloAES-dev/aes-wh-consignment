@@ -123,7 +123,8 @@ The backend is authoritative. The browser may collect input, but it must not dec
 4. Each serial is listed once. Product code and name repeat on every serial
    row so each tire remains identifiable on its own.
 5. The warranty starts on the Bangkok withdrawal date and ends five calendar
-   years later. A 29 February start ends on 1 March in a non-leap end year.
+   years later, minus one day. For example, 24 December 2026 ends on
+   23 December 2031. A 29 February 2024 start ends on 28 February 2029.
 
 ## Google Chat order notification
 

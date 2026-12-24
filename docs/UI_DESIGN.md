@@ -68,6 +68,8 @@ before adding it to the draft batch. Selecting or taking a photo automatically
 resizes it, converts it to JPEG, and uploads it. The final submit button remains
 disabled until every draft item has a verified Drive file ID. An uncertain
 network retry reuses the same photo-upload ID or batch request ID.
+The receiving and withdrawal scanner headings read `สแกน QR Code สินค้า`.
+The withdrawal batch heading reads `รายการเบิกสินค้า`.
 
 Withdrawal controls distinguish two cancellation scopes:
 

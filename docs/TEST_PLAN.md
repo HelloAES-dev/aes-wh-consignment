@@ -181,8 +181,9 @@ approval remain open tests.
 | DOC-001 | Submitted customer opens print link | Two authenticated A4 previews use the saved batch | NOT_RUN |
 | DOC-002 | Another customer opens the batch URL | Backend denies document data | NOT_RUN |
 | DOC-003 | Several serials share one product | Code and name repeat on every serial row | NOT_RUN |
-| DOC-004 | 29 February withdrawal | Five-year warranty ends on 1 March | NOT_RUN |
+| DOC-004 | 29 February 2024 withdrawal | Five-year warranty minus one day ends on 28 February 2029 | NOT_RUN |
 | DOC-005 | Print either paper | Only selected paper prints; Sheet rows remain unchanged | NOT_RUN |
+| DOC-006 | 24 December 2026 withdrawal | Warranty paper ends on 23 December 2031 | NOT_RUN |
 
 ## Shared subpage header
 

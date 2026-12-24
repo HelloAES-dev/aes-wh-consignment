@@ -50,8 +50,8 @@ function getWithdrawalDocuments(payload, authorizedUser) {
     return column === undefined ? '' : String(customerRow[column] || '').trim();
   }).filter(Boolean).join(' ');
 
-  // Calendar dates use the project's Bangkok timezone. UTC calendar addition
-  // rolls 29 February to 1 March when the end year is not a leap year.
+  // Convert the submission timestamp to a Bangkok calendar date before
+  // calculating the warranty period shown on the customer paper.
   const submittedAt = first.submitted_at instanceof Date
     ? first.submitted_at
     : new Date(first.submitted_at);
@@ -59,9 +59,7 @@ function getWithdrawalDocuments(payload, authorizedUser) {
     return withdrawalDocumentError('INVALID_DATE', 'วันที่เบิกสินค้าไม่ถูกต้อง');
   }
   const startIso = Utilities.formatDate(submittedAt, 'Asia/Bangkok', 'yyyy-MM-dd');
-  const dateParts = startIso.split('-').map(Number);
-  const endDate = new Date(Date.UTC(dateParts[0] + 5, dateParts[1] - 1, dateParts[2]));
-  const endIso = Utilities.formatDate(endDate, 'UTC', 'yyyy-MM-dd');
+  const endIso = calculateWarrantyEndDate(startIso);
 
   return {
     success: true,
@@ -86,6 +84,18 @@ function getWithdrawalDocuments(payload, authorizedUser) {
       })
     }
   };
+}
+
+// Warranty coverage lasts five calendar years from withdrawal, minus one day.
+function calculateWarrantyEndDate(startIso) {
+  const dateParts = startIso.split('-').map(Number);
+  const endDate = new Date(Date.UTC(
+    dateParts[0] + 5,
+    dateParts[1] - 1,
+    dateParts[2] - 1
+  ));
+
+  return endDate.toISOString().slice(0, 10);
 }
 
 function withdrawalDocumentError(code, message) {
