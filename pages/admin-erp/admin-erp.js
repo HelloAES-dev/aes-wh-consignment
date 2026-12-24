@@ -301,7 +301,7 @@ function createBatchPrDetails(batch) {
   const label = document.createElement('strong');
 
   section.className = 'batch-pr-details';
-  label.textContent = `ใบ PR${code ? ` · ${code}` : ''}`;
+  label.textContent = `เอกสาร${code ? ` · ${code}` : ''}`;
   section.append(label);
 
   if (photoUrl) {
@@ -309,7 +309,7 @@ function createBatchPrDetails(batch) {
     photoLink.href = photoUrl;
     photoLink.target = '_blank';
     photoLink.rel = 'noopener noreferrer';
-    photoLink.textContent = 'ดูรูปใบ PR';
+    photoLink.textContent = 'ดูรูปเอกสาร';
     section.append(photoLink);
   }
 

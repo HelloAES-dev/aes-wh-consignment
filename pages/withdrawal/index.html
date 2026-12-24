@@ -87,13 +87,13 @@
 
       <!-- One optional customer PR applies to every tire in this batch. -->
       <section id="prCard" class="card pr-card" aria-labelledby="prHeading">
-        <p class="eyebrow">ขั้นตอนที่ 1 · ไม่บังคับ</p>
-        <h2 id="prHeading">ข้อมูลใบ PR</h2>
+        <p class="eyebrow">ขั้นตอนที่ 1</p>
+        <h2 id="prHeading">ข้อมูลใบขอเบิกสินค้า</h2>
         <p class="pr-introduction">
-          กรอกรหัสเอกสารหรือถ่ายรูปใบ PR ได้ หากไม่มีสามารถข้ามได้
+          กรอกรหัสเอกสารและถ่ายรูปภาพ
         </p>
 
-        <label for="prDocumentCode">รหัสเอกสาร PR (ไม่บังคับ)</label>
+        <label for="prDocumentCode">รหัสเอกสาร</label>
         <input
           id="prDocumentCode"
           name="pr_document_code"
@@ -105,16 +105,16 @@
         <p id="prCodeStatus" class="operation-status" role="status" aria-live="polite"></p>
 
         <div class="pr-photo-area">
-          <img id="prPreview" class="pr-preview hidden" alt="รูปใบ PR ที่เลือก">
+          <img id="prPreview" class="pr-preview hidden" alt="รูปเอกสารที่เลือก">
           <div class="pr-photo-actions">
             <button id="prPhotoButton" class="outline-button" type="button">
-              ถ่ายรูปใบ PR
+              ถ่ายรูปเอกสาร
             </button>
             <button id="prRetryButton" class="outline-button hidden" type="button">
               ลองอัปโหลดอีกครั้ง
             </button>
             <button id="prRemoveButton" class="clear-photo-button hidden" type="button">
-              ลบรูปใบ PR
+              ลบรูปเอกสาร
             </button>
           </div>
           <input
@@ -125,7 +125,7 @@
             capture="environment"
           >
           <p id="prStatus" class="operation-status" role="status" aria-live="polite">
-            ยังไม่ได้แนบใบ PR
+            ยังไม่ได้แนบเอกสาร
           </p>
         </div>
 

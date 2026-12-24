@@ -331,7 +331,7 @@ function validateWithdrawalRequest(request) {
     return {
       success: false,
       code: 'INVALID_PR_DOCUMENT_CODE',
-      message: 'รหัสเอกสาร PR ไม่ถูกต้องหรือยาวเกิน 100 ตัวอักษร'
+      message: 'รหัสเอกสาร ไม่ถูกต้องหรือยาวเกิน 100 ตัวอักษร'
     };
   }
 
@@ -342,7 +342,7 @@ function validateWithdrawalRequest(request) {
     return {
       success: false,
       code: 'INVALID_PR_FILE_ID',
-      message: 'ข้อมูลรูปใบ PR ไม่ถูกต้อง กรุณาอัปโหลดอีกครั้ง'
+      message: 'ข้อมูลรูปเอกสารไม่ถูกต้อง กรุณาอัปโหลดอีกครั้ง'
     };
   }
 

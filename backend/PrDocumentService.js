@@ -36,7 +36,7 @@ function uploadWithdrawalPr(payload, authorizedUser) {
       if (!isSamePrUpload(existingFile, request, authorizedUser, fileName)) {
         return createPrUploadFailure(
           'PR_UPLOAD_ID_CONFLICT',
-          'รหัสอัปโหลดใบ PR นี้ถูกใช้งานแล้ว กรุณาเลือกรูปอีกครั้ง'
+          'รหัสอัปโหลดเอกสารนี้ถูกใช้งานแล้ว กรุณาเลือกรูปอีกครั้ง'
         );
       }
 
@@ -52,7 +52,7 @@ function uploadWithdrawalPr(payload, authorizedUser) {
     ) {
       return createPrUploadFailure(
         'INVALID_PR_IMAGE',
-        'รูปใบ PR ไม่ถูกต้องหรือมีขนาดใหญ่เกิน 5 MB'
+        'รูปเอกสารไม่ถูกต้องหรือมีขนาดใหญ่เกิน 5 MB'
       );
     }
 
@@ -76,7 +76,7 @@ function uploadWithdrawalPr(payload, authorizedUser) {
     return {
       success: false,
       code: 'PR_UPLOAD_FAILED',
-      message: 'อัปโหลดรูปใบ PR ไม่สำเร็จ กรุณาลองอีกครั้ง'
+      message: 'อัปโหลดรูปเอกสารไม่สำเร็จ กรุณาลองอีกครั้ง'
     };
   }
 }
@@ -88,14 +88,14 @@ function validatePrUpload(request) {
   ) {
     return createPrUploadFailure(
       'INVALID_PR_UPLOAD_ID',
-      'รหัสรอบเบิกหรือรหัสอัปโหลดใบ PR ไม่ถูกต้อง'
+      'รหัสรอบเบิกหรือรหัสอัปโหลดเอกสารไม่ถูกต้อง'
     );
   }
 
   if (request.photo_mime_type !== WITHDRAWAL_PHOTO_MIME_TYPE) {
     return createPrUploadFailure(
       'INVALID_PR_IMAGE_TYPE',
-      'ระบบรองรับรูปใบ PR แบบ JPEG เท่านั้น'
+      'ระบบรองรับรูปเอกสารแบบ JPEG เท่านั้น'
     );
   }
 
@@ -109,7 +109,7 @@ function validatePrUpload(request) {
   ) {
     return createPrUploadFailure(
       'INVALID_PR_IMAGE',
-      'รูปใบ PR ไม่ถูกต้องหรือมีขนาดใหญ่เกิน 5 MB'
+      'รูปเอกสารไม่ถูกต้องหรือมีขนาดใหญ่เกิน 5 MB'
     );
   }
 
@@ -220,8 +220,8 @@ function createPrUploadResponse(file, idempotent) {
     uploaded: true,
     idempotent: idempotent,
     message: idempotent
-      ? 'รูปใบ PR นี้ถูกอัปโหลดไว้แล้ว'
-      : 'อัปโหลดรูปใบ PR สำเร็จ',
+      ? 'รูปเอกสารนี้ถูกอัปโหลดไว้แล้ว'
+      : 'อัปโหลดรูปเอกสารสำเร็จ',
     pr: {
       file_id: file.id,
       file_url: file.webViewLink ||
@@ -278,7 +278,7 @@ function resolveWithdrawalPr(request, authorizedUser) {
 
     return {
       valid: false,
-      message: 'ไม่พบรูปใบ PR ที่ถูกต้อง กรุณาอัปโหลดอีกครั้งหรือลบรูป'
+      message: 'ไม่พบรูปเอกสารที่ถูกต้อง กรุณาอัปโหลดอีกครั้งหรือลบรูป'
     };
   }
 }

@@ -69,7 +69,7 @@ function createEmptyPrAttachment() {
     previewUrl: '',
     base64: '',
     status: 'none',
-    message: 'ยังไม่ได้แนบใบ PR'
+    message: 'ยังไม่ได้แนบเอกสาร'
   };
 }
 
@@ -464,7 +464,7 @@ async function handlePrPhotoSelection() {
   releasePrPreviewUrl();
   prAttachment = createEmptyPrAttachment();
   prAttachment.status = 'processing';
-  prAttachment.message = 'กำลังเตรียมรูปใบ PR...';
+  prAttachment.message = 'กำลังเตรียมรูปเอกสาร...';
   const selectedAttachment = prAttachment;
   renderPrAttachment();
   updateSubmitAvailability();
@@ -485,7 +485,7 @@ async function handlePrPhotoSelection() {
 
     if (prAttachment === selectedAttachment) {
       selectedAttachment.status = 'error';
-      selectedAttachment.message = error.message || 'ไม่สามารถเตรียมรูปใบ PR ได้';
+      selectedAttachment.message = error.message || 'ไม่สามารถเตรียมรูปเอกสารได้';
       renderPrAttachment();
       updateSubmitAvailability();
     }
@@ -503,7 +503,7 @@ async function uploadPrImage(attachment = prAttachment) {
 
   const batchId = withdrawalBatchId;
   attachment.status = 'uploading';
-  attachment.message = 'กำลังอัปโหลดรูปใบ PR...';
+  attachment.message = 'กำลังอัปโหลดรูปเอกสาร...';
   renderPrAttachment();
   updateSubmitAvailability();
 
@@ -521,17 +521,17 @@ async function uploadPrImage(attachment = prAttachment) {
 
     if (!result.uploaded) {
       attachment.status = 'error';
-      attachment.message = result.message || 'อัปโหลดรูปใบ PR ไม่สำเร็จ';
+      attachment.message = result.message || 'อัปโหลดรูปเอกสารไม่สำเร็จ';
     } else if (!result.pr || !DRIVE_FILE_ID_PATTERN.test(result.pr.file_id)) {
       attachment.status = 'error';
-      attachment.message = 'ระบบไม่ส่งรหัสรูปใบ PR กลับมา กรุณาลองอัปโหลดอีกครั้ง';
+      attachment.message = 'ระบบไม่ส่งรหัสรูปเอกสารกลับมา กรุณาลองอัปโหลดอีกครั้ง';
     } else {
       attachment.fileId = result.pr.file_id;
       attachment.base64 = '';
       attachment.status = 'uploaded';
       attachment.message = result.idempotent
-        ? 'รูปใบ PR นี้ถูกบันทึกไว้แล้ว'
-        : 'อัปโหลดรูปใบ PR สำเร็จ';
+        ? 'รูปเอกสารนี้ถูกบันทึกไว้แล้ว'
+        : 'อัปโหลดรูปเอกสารสำเร็จ';
     }
   } catch (error) {
     console.error('PR image upload failed:', error);
@@ -569,8 +569,8 @@ function renderPrAttachment() {
 
   userInterface.prPhotoButton.disabled = isLocked || isUploading;
   userInterface.prPhotoButton.textContent = prAttachment.previewUrl
-    ? 'ถ่ายรูปใบ PR ใหม่'
-    : 'ถ่ายรูปใบ PR';
+    ? 'ถ่ายรูปเอกสาร'
+    : 'ถ่ายรูปเอกสาร';
   userInterface.prRetryButton.classList.toggle(
     'hidden',
     prAttachment.status !== 'error' || !prAttachment.base64
@@ -602,7 +602,7 @@ function getPrDocumentCodeError() {
 
   return code.length > 100 || /^[=+\-@]/.test(code) ||
     /[\r\n\u0000-\u001f]/.test(code)
-    ? 'รหัสเอกสาร PR ไม่ถูกต้องหรือยาวเกิน 100 ตัวอักษร'
+    ? 'รหัสเอกสาร ไม่ถูกต้องหรือยาวเกิน 100 ตัวอักษร'
     : '';
 }
 
