@@ -118,12 +118,18 @@ function initializeGoogleSignIn() {
     callback: handleGoogleCredential
   });
 
+  // Fit Google's fixed-width button inside the sign-in pane on small phones.
+  const signInButtonWidth = Math.min(
+    320,
+    Math.floor(userInterface.googleSignInButton.getBoundingClientRect().width)
+  );
+
   window.google.accounts.id.renderButton(userInterface.googleSignInButton, {
     theme: 'outline',
     size: 'large',
     text: 'signin_with',
     shape: 'rectangular',
-    width: 280,
+    width: signInButtonWidth,
     locale: 'th'
   });
 }
@@ -191,6 +197,7 @@ function showAuthenticatedApplication(user) {
   };
   window.authenticationSession.save(currentIdToken, currentUser);
   userInterface.authenticationCard.classList.add('hidden');
+  document.body.classList.remove('is-sign-in');
   userInterface.authenticatedUser.textContent = currentUser.email;
   userInterface.authenticatedUser.classList.remove('hidden');
   userInterface.pageDescription.textContent = getPermissionSummary(

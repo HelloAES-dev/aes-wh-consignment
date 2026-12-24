@@ -14,6 +14,11 @@
 
 The first screen is a Google sign-in gate. The application must not show customer or admin data before authentication succeeds.
 
+The signed-out root page uses the AES light-blue visual system: a compact
+application header, a welcome pane, and a focused Google sign-in pane. These
+panes stack on mobile so the sign-in control stays easy to reach and read.
+After authentication, the normal permission-based menu layout takes over.
+
 The current prototype renders the Google Identity Services button on the root
 page. After Google returns an ID token, the frontend sends an `authCheck`
 request to the Apps Script web app. The scanner remains hidden until the

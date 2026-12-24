@@ -26,7 +26,7 @@
   <script src="https://accounts.google.com/gsi/client" async></script>
 </head>
 
-<body>
+<body class="is-sign-in">
   <main class="app-shell">
     <!-- Application identity remains visible on every screen. -->
     <header class="app-header">
@@ -48,19 +48,35 @@
     </header>
 
     <!-- Authentication must succeed before application data is visible. -->
-    <section id="authCard" class="card auth-card">
-      <p class="eyebrow">เข้าสู่ระบบอย่างปลอดภัย</p>
-      <h2>ลงชื่อเข้าใช้เพื่อดำเนินการต่อ</h2>
-      <p class="hint">
-        ใช้บัญชี Google ที่ได้รับอนุมัติจากผู้ดูแลระบบ
-      </p>
-      <div id="googleSignInButton" class="google-sign-in"></div>
-      <p
-        id="authStatus"
-        class="status-message"
-        role="status"
-        aria-live="polite"
-      ></p>
+    <section id="authCard" class="card auth-card" aria-labelledby="signInTitle">
+      <!-- The welcome pane explains the task without exposing application data. -->
+      <div class="auth-intro">
+        <span class="auth-intro-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 4 41 13v21L24 44 7 34V13L24 4Z"></path>
+            <path d="m7 13 17 10 17-10M24 23v21"></path>
+            <path d="m17 29 4 4 9-10"></path>
+          </svg>
+        </span>
+        <p class="auth-intro-label">พื้นที่ทำงานของคุณ</p>
+        <h2>จัดการสินค้า<br>ได้ในที่เดียว</h2>
+        <p>ตรวจรับสินค้า ดูสินค้าคงเหลือ และบันทึกการเบิกตามสิทธิ์ของบัญชี</p>
+      </div>
+
+      <div class="auth-content">
+        <p class="eyebrow">AES VMI SYSTEM</p>
+        <h2 id="signInTitle">ลงชื่อเข้าใช้งาน</h2>
+        <p class="hint">
+          ใช้บัญชี Google ที่ได้รับสิทธิ์เพื่อเข้าสู่ระบบ
+        </p>
+        <div id="googleSignInButton" class="google-sign-in"></div>
+        <p
+          id="authStatus"
+          class="status-message"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </div>
     </section>
 
     <!-- Backend permissions determine which mode cards are rendered here. -->
