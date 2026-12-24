@@ -8,11 +8,39 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="documents.css">
+  <link rel="stylesheet" href="../../assets/subpage-header.css">
 </head>
 <body>
   <main class="print-app">
-    <header class="screen-controls">
+    <!-- Screen-only app header never becomes part of the printed document. -->
+    <header class="vmi-subpage-header">
+      <div class="vmi-header-brand">
+        <span class="vmi-header-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+            <path d="m12 2 9 5-9 5-9-5 9-5Z"></path>
+            <path d="M3 7v10l9 5 9-5V7"></path>
+            <path d="M12 12v10"></path>
+          </svg>
+        </span>
+        <div class="vmi-header-title">
+          <strong>AES VMI SYSTEM</strong>
+          <span>ระบบบริหารจัดการสินค้าคงคลัง</span>
+        </div>
+      </div>
+      <div id="pageAccount" class="vmi-header-account" role="group" hidden>
+        <span class="vmi-account-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="8" r="3.5"></circle>
+            <path d="M5 20a7 7 0 0 1 14 0"></path>
+          </svg>
+        </span>
+        <span id="pageAccountEmail" class="vmi-account-email"></span>
+      </div>
+    </header>
+    <nav class="vmi-page-navigation" aria-label="กลับหน้าเบิกสินค้า">
       <a href="../withdrawal/">← กลับหน้าเบิกสินค้า</a>
+    </nav>
+    <header class="screen-controls">
       <h1>เอกสารการเบิกสินค้า</h1>
       <p id="documentStatus" role="status">กำลังโหลดเอกสาร...</p>
       <div id="documentControls" class="document-controls" hidden>
@@ -61,6 +89,7 @@
   </main>
   <script src="../../assets/app-config.js"></script>
   <script src="../../assets/auth-session.js"></script>
+  <script src="../../assets/subpage-header.js"></script>
   <script src="documents.js"></script>
 </body>
 </html>

@@ -180,6 +180,14 @@ approval remain open tests.
 | DOC-004 | 29 February withdrawal | Five-year warranty ends on 1 March | NOT_RUN |
 | DOC-005 | Print either paper | Only selected paper prints; Sheet rows remain unchanged | NOT_RUN |
 
+## Shared subpage header
+
+| ID | Scenario | Expected result | Status |
+|---|---|---|---|
+| UI-HEADER-001 | Open each work page after authorization | Same rounded AES header, divider, verified account, and working back link | NOT_RUN |
+| UI-HEADER-002 | Open work and document pages on a narrow phone | Brand remains readable; account becomes an icon without wrapping | NOT_RUN |
+| UI-HEADER-003 | Print either document preview | App header and back link are excluded from the A4 print | NOT_RUN |
+
 ## Reliability
 
 | ID | Scenario | Expected result | Status |

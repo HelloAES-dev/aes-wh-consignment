@@ -102,6 +102,7 @@ h2 {
   padding: 26px 20px 22px;
   background: var(--header-bg);
   border-bottom: 1px solid var(--border-color);
+  border-radius: 18px;
   box-shadow: 0 2px 12px rgba(31, 49, 68, 0.05);
   backdrop-filter: blur(8px);
 }
@@ -128,30 +129,7 @@ h2 {
   height: 24px;
 }
 
-/* Worker pages share the home screen's brand and visual hierarchy. */
-.worker-page .worker-header {
-  align-items: center;
-  padding: 22px 24px;
-  background: transparent;
-  border-bottom: 1px solid var(--border-color);
-  box-shadow: none;
-  backdrop-filter: none;
-}
-
-.worker-page .worker-header .brand-identity {
-  min-width: 0;
-  align-items: center;
-}
-
-.worker-page .worker-header h1 {
-  font-size: clamp(1.28rem, 3vw, 1.62rem);
-  line-height: 1.25;
-}
-
-.worker-page .worker-header p:last-child {
-  line-height: 1.45;
-}
-
+/* Worker controls retain larger touch targets beneath the shared header. */
 .worker-page .worker-section-heading {
   display: flex;
   align-items: center;
@@ -202,17 +180,6 @@ h2 {
 
 .worker-page .scanner-input-row input:focus {
   border-color: var(--accent-blue);
-}
-
-@media (max-width: 680px) {
-  .worker-page .worker-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .worker-page .worker-header .brand-identity {
-    align-items: flex-start;
-  }
 }
 
 h1 {
@@ -756,7 +723,7 @@ button:focus-visible {
   width: min(100%, 1120px);
 }
 
-.is-home .app-header {
+.is-authenticated .app-header {
   align-items: center;
   margin-bottom: 18px;
   padding: 18px 22px;
@@ -765,11 +732,11 @@ button:focus-visible {
   box-shadow: var(--shadow);
 }
 
-.is-home .brand-identity {
+.is-authenticated .brand-identity {
   align-items: center;
 }
 
-.is-home .brand-mark {
+.is-authenticated .brand-mark {
   width: 38px;
   height: 38px;
   color: var(--accent-blue);
@@ -777,26 +744,26 @@ button:focus-visible {
 }
 
 /* The thin divider separates the app mark from its name. */
-.is-home .brand-identity > div {
+.is-authenticated .brand-identity > div {
   padding-left: 12px;
   border-left: 1px solid #cbd5e1;
 }
 
-.is-home .app-header .header-eyebrow {
+.is-authenticated .app-header .header-eyebrow {
   margin-bottom: 1px;
   color: var(--text-primary);
   font-size: 1.07rem;
   letter-spacing: 0;
 }
 
-.is-home .app-header h1 {
+.is-authenticated .app-header h1 {
   color: var(--text-muted);
   font-size: 0.91rem;
   font-weight: 400;
   letter-spacing: 0;
 }
 
-.is-home #pageDescription {
+.is-authenticated #pageDescription {
   display: none;
 }
 
@@ -1144,14 +1111,14 @@ button:focus-visible {
 
 /* The home app bar keeps the account icon beside the brand on phones. */
 @media (max-width: 760px) {
-  body.is-home .app-header {
+  body.is-authenticated .app-header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px;
     padding: 14px 16px;
   }
 
-  body.is-home .authenticated-user {
+  body.is-authenticated .authenticated-user {
     justify-self: end;
     width: 38px;
     height: 38px;
@@ -1159,12 +1126,12 @@ button:focus-visible {
     border-radius: 50%;
   }
 
-  .is-home .account-avatar {
+  .is-authenticated .account-avatar {
     width: 30px;
     height: 30px;
   }
 
-  .is-home .account-email {
+  .is-authenticated .account-email {
     display: none;
   }
 }
@@ -1196,24 +1163,24 @@ button:focus-visible {
 }
 
 @media (max-width: 420px) {
-  .is-home .brand-identity {
+  .is-authenticated .brand-identity {
     gap: 7px;
   }
 
-  .is-home .brand-mark {
+  .is-authenticated .brand-mark {
     width: 32px;
     height: 32px;
   }
 
-  .is-home .brand-identity > div {
+  .is-authenticated .brand-identity > div {
     padding-left: 8px;
   }
 
-  .is-home .app-header .header-eyebrow {
+  .is-authenticated .app-header .header-eyebrow {
     font-size: 0.91rem;
   }
 
-  .is-home .app-header h1 {
+  .is-authenticated .app-header h1 {
     font-size: 0.7rem;
     line-height: 1.3;
   }

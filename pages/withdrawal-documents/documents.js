@@ -56,6 +56,7 @@ async function loadDocuments() {
       throw new Error(result.message || 'ไม่สามารถเปิดเอกสารนี้ได้');
     }
 
+    window.vmiPageHeader.showAccount(session.user.email);
     documentData = result.document;
     documentElements.controls.hidden = false;
     documentElements.paper.hidden = false;

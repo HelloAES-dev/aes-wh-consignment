@@ -22,6 +22,9 @@ end-to-end test has passed. Customer inventory reads available stock without
 editing the Sheet, and the return page has no transaction action. The Admin ERP
 module contains the authenticated pending queue and approval interface.
 Account management currently remains embedded in the root application.
+Every subpage loads the shared rounded header from
+`assets/subpage-header.css` and `assets/subpage-header.js`. Its account badge is
+shown only after that page has verified the user's access.
 The new receiving paper uses the same print family as the withdrawal papers
 and awaits a deployed A4 and mobile preview test.
 Do not place Apps Script backend files here.

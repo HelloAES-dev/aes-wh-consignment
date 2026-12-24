@@ -4,15 +4,6 @@
   width: min(100%, 900px);
 }
 
-.withdrawal-header {
-  align-items: center;
-}
-
-.worker-page--withdrawal .brand-mark {
-  background: var(--accent-blue);
-}
-
-.header-back-link,
 .primary-link {
   display: inline-flex;
   align-items: center;
@@ -25,11 +16,6 @@
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 8px;
-}
-
-.header-back-link:hover {
-  background: #e2efff;
-  border-color: var(--accent-blue);
 }
 
 .access-card {

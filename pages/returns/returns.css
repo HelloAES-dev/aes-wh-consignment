@@ -3,11 +3,6 @@
   width: min(100%, 900px);
 }
 
-.returns-page .brand-mark {
-  background: #8a5a22;
-}
-
-.header-back-link,
 .primary-link {
   display: inline-flex;
   align-items: center;

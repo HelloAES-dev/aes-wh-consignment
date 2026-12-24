@@ -84,6 +84,7 @@ async function initializeWithdrawalPage() {
 
     currentUser = result.user;
     window.authenticationSession.save(currentIdToken, currentUser);
+    window.vmiPageHeader.showAccount(currentUser.email);
     startWithdrawalBatch();
   } catch (error) {
     console.error('Withdrawal authentication failed:', error);

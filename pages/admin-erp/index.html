@@ -22,19 +22,39 @@
   <!-- Reuse the shared AES theme, then add Admin-ERP-specific styles. -->
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="admin-erp.css">
+  <link rel="stylesheet" href="../../assets/subpage-header.css">
 </head>
 
 <body>
   <main class="app-shell admin-erp-shell">
-    <!-- Page identity and route back to the permission-based home screen. -->
-    <header class="app-header admin-erp-header">
-      <div>
-        <p class="header-eyebrow">AES VMI SYSTEM</p>
-        <h1>ระบบบริหารจัดการสินค้าคงคลัง</h1>
-        <p>รายการรอเปิดออเดอร์ ERP · ยืนยันหลังจากเปิดออเดอร์ในระบบ ERP เรียบร้อยแล้ว</p>
+    <!-- Shared brand bar; Admin account appears after access is verified. -->
+    <header class="vmi-subpage-header">
+      <div class="vmi-header-brand">
+        <span class="vmi-header-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+            <path d="m12 2 9 5-9 5-9-5 9-5Z"></path>
+            <path d="M3 7v10l9 5 9-5V7"></path>
+            <path d="M12 12v10"></path>
+          </svg>
+        </span>
+        <div class="vmi-header-title">
+          <h1>AES VMI SYSTEM</h1>
+          <span>ระบบบริหารจัดการสินค้าคงคลัง</span>
+        </div>
       </div>
-      <a class="header-back-link" href="../../">กลับเมนู</a>
+      <div id="pageAccount" class="vmi-header-account" role="group" hidden>
+        <span class="vmi-account-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="8" r="3.5"></circle>
+            <path d="M5 20a7 7 0 0 1 14 0"></path>
+          </svg>
+        </span>
+        <span id="pageAccountEmail" class="vmi-account-email"></span>
+      </div>
     </header>
+    <nav class="vmi-page-navigation" aria-label="กลับเมนูหลัก">
+      <a href="../../">← กลับเมนูหลัก</a>
+    </nav>
 
     <!-- Keep queue information hidden until backend authorization succeeds. -->
     <section id="accessCard" class="card access-card">
@@ -123,6 +143,7 @@
   <!-- Shared configuration/session load before page-specific behavior. -->
   <script src="../../assets/app-config.js"></script>
   <script src="../../assets/auth-session.js"></script>
+  <script src="../../assets/subpage-header.js"></script>
   <script src="admin-erp.js"></script>
 </body>
 

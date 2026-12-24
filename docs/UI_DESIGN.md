@@ -220,6 +220,11 @@ wrap into the brand. There is no dropdown behavior on that icon.
 
 The receiving and withdrawal worker pages use the same Kanit typeface,
 light theme, cube brand mark, and compact header as the mode chooser.
+Every work page and document preview uses the same rounded AES brand bar with
+the thin gray logo divider. The account badge appears only after that page's
+backend access check succeeds. A back link sits below the bar so it does not
+crowd the brand on phones. Document preview headers and back links are hidden
+when printing; only the A4 paper is printed.
 Their scanner cards have a large decorative icon and a distinct accent color:
 green for receiving and blue for withdrawal. The scanner input remains the
 primary action, with the back-to-menu link visible in the header. Internal

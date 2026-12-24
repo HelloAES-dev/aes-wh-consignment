@@ -3,11 +3,6 @@
   width: min(100%, 900px);
 }
 
-.inventory-page .brand-mark {
-  background: #0d8277;
-}
-
-.header-back-link,
 .primary-link {
   display: inline-flex;
   align-items: center;

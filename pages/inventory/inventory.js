@@ -82,6 +82,7 @@ async function initializeInventoryPage() {
     }
 
     window.authenticationSession.save(currentIdToken, user);
+    window.vmiPageHeader.showAccount(user.email);
     userInterface.customerLabel.textContent = `รหัสลูกค้า ${user.customer_id}`;
     userInterface.accessCard.classList.add('hidden');
     userInterface.inventoryApplication.classList.remove('hidden');

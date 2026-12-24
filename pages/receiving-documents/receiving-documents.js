@@ -103,6 +103,7 @@ async function loadReceivingConfirmation(event) {
       throw new Error(result.message || 'ไม่สามารถเปิดเอกสารนี้ได้');
     }
 
+    window.vmiPageHeader.showAccount(session.user.email);
     if (!result.ready) {
       setDocumentStatus(
         `${result.message} (รับแล้ว ${result.received_count}/${result.expected_count} เส้น)`

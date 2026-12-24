@@ -125,6 +125,7 @@ async function initializeReceivingPage() {
 
     currentUser = result.user;
     window.authenticationSession.save(currentIdToken, currentUser);
+    window.vmiPageHeader.showAccount(currentUser.email);
     startReceivingSession();
   } catch (error) {
     console.error('Receiving authentication failed:', error);

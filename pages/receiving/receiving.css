@@ -4,14 +4,6 @@
   width: min(100%, 900px);
 }
 
-.receiving-header {
-  align-items: center;
-}
-
-.worker-page--receiving .brand-mark {
-  background: #188647;
-}
-
 .worker-page--receiving .worker-scan-icon {
   color: #188647;
   background: #e0f3e7;
@@ -45,7 +37,6 @@
   outline-offset: 2px;
 }
 
-.header-back-link,
 .primary-link {
   display: inline-flex;
   align-items: center;
@@ -60,15 +51,9 @@
   border-radius: 8px;
 }
 
-.header-back-link:focus-visible,
 .primary-link:focus-visible {
   outline: 3px solid rgba(26, 111, 224, 0.22);
   outline-offset: 2px;
-}
-
-.header-back-link:hover {
-  background: #e2efff;
-  border-color: var(--accent-blue);
 }
 
 .access-card {
@@ -352,16 +337,6 @@
 /* ---------- Responsive scanner layout ---------- */
 
 @media (max-width: 680px) {
-  .receiving-header {
-    align-items: flex-start;
-  }
-
-  .header-back-link {
-    padding-right: 10px;
-    padding-left: 10px;
-    white-space: nowrap;
-  }
-
   .session-bar {
     grid-template-columns: 1fr 1fr;
   }
@@ -394,14 +369,6 @@
 }
 
 @media (max-width: 420px) {
-  .receiving-header {
-    display: grid;
-  }
-
-  .header-back-link {
-    justify-self: start;
-  }
-
   .session-bar {
     grid-template-columns: 1fr;
   }

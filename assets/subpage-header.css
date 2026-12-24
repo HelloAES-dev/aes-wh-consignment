@@ -1,0 +1,182 @@
+/* The same compact brand bar is used on work and document preview pages. */
+.vmi-subpage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px 20px;
+  margin-bottom: 10px;
+  background: #ffffff;
+  border: 1px solid #d9e1ea;
+  border-radius: 18px;
+  box-shadow: 0 5px 18px rgba(31, 49, 68, 0.06);
+}
+
+.vmi-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.vmi-header-mark {
+  display: grid;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  color: #1a6fe0;
+  place-items: center;
+}
+
+.vmi-header-mark svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* The divider belongs between the cube and the app name on every page. */
+.vmi-header-title {
+  min-width: 0;
+  padding-left: 12px;
+  border-left: 1px solid #cbd5e1;
+}
+
+.vmi-header-title h1,
+.vmi-header-title strong,
+.vmi-header-title span {
+  display: block;
+}
+
+.vmi-header-title h1,
+.vmi-header-title strong {
+  margin: 0;
+  color: #1f2328;
+  font-size: 1.07rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.vmi-header-title span {
+  color: #5f6975;
+  font-size: 0.91rem;
+  line-height: 1.35;
+}
+
+.vmi-header-account {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  max-width: min(40%, 320px);
+  padding: 5px 12px 5px 5px;
+  color: #1f2328;
+  font-size: 0.9rem;
+  background: #ffffff;
+  border: 1px solid #d9e1ea;
+  border-radius: 12px;
+}
+
+.vmi-header-account[hidden] {
+  display: none;
+}
+
+.vmi-account-avatar {
+  display: grid;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  color: #1a6fe0;
+  place-items: center;
+  background: #e7f0fd;
+  border-radius: 50%;
+}
+
+.vmi-account-avatar svg {
+  width: 18px;
+  height: 18px;
+}
+
+.vmi-account-email {
+  overflow-wrap: anywhere;
+}
+
+/* Back navigation stays outside the brand bar so mobile width remains stable. */
+.vmi-page-navigation {
+  margin-bottom: 18px;
+}
+
+.vmi-page-navigation a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: #1a6fe0;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.vmi-page-navigation a:hover {
+  text-decoration: underline;
+}
+
+.vmi-page-navigation a:focus-visible {
+  outline: 3px solid rgba(26, 111, 224, 0.25);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.print-app .vmi-subpage-header,
+.print-app .vmi-page-navigation {
+  max-width: 190mm;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+@media (max-width: 520px) {
+  .vmi-subpage-header {
+    gap: 8px;
+    padding: 13px 14px;
+    border-radius: 15px;
+  }
+
+  .vmi-header-brand {
+    gap: 7px;
+  }
+
+  .vmi-header-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .vmi-header-title {
+    padding-left: 8px;
+  }
+
+  .vmi-header-title h1,
+  .vmi-header-title strong {
+    font-size: 0.91rem;
+  }
+
+  .vmi-header-title span {
+    font-size: 0.7rem;
+  }
+
+  .vmi-header-account {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    padding: 3px;
+    border-radius: 50%;
+  }
+
+  .vmi-account-email {
+    display: none;
+  }
+}
+
+@media print {
+  .vmi-subpage-header,
+  .vmi-page-navigation {
+    display: none !important;
+  }
+}

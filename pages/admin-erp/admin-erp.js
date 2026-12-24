@@ -72,6 +72,7 @@ async function initializeAdminErpPage() {
 
     currentUser = result.user;
     window.authenticationSession.save(currentIdToken, currentUser);
+    window.vmiPageHeader.showAccount(currentUser.email);
     showAdminErpApplication();
     await loadPendingBatches();
   } catch (error) {

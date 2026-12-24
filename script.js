@@ -209,6 +209,7 @@ function showAuthenticatedApplication(user) {
   window.authenticationSession.save(currentIdToken, currentUser);
   userInterface.authenticationCard.classList.add('hidden');
   document.body.classList.remove('is-sign-in');
+  document.body.classList.add('is-authenticated');
   userInterface.authenticatedUserEmail.textContent = currentUser.email;
   userInterface.authenticatedUser.setAttribute(
     'aria-label',

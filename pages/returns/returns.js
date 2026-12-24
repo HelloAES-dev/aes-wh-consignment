@@ -51,6 +51,7 @@ async function initializeReturnPage() {
     }
 
     window.authenticationSession.save(storedSession.idToken, user);
+    window.vmiPageHeader.showAccount(user.email);
     accessCard.classList.add('hidden');
     returnApplication.classList.remove('hidden');
   } catch (error) {

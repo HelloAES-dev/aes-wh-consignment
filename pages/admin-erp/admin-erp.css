@@ -4,11 +4,6 @@
   width: min(100%, 980px);
 }
 
-.admin-erp-header {
-  align-items: center;
-}
-
-.header-back-link,
 .primary-link {
   display: inline-flex;
   align-items: center;
