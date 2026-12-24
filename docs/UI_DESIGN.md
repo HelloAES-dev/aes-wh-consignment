@@ -226,6 +226,7 @@ label, and chevron. They form two columns on wide screens and one column on
 phones. The signed-in email appears in the app bar on desktop; the mobile bar
 shows an account icon with an accessible account label so the address cannot
 wrap into the brand. There is no dropdown behavior on that icon.
+The two worker mode labels are `รับเข้าสินค้า` and `เบิกใช้สินค้า`.
 
 The receiving and withdrawal worker pages use the same Kanit typeface,
 light theme, cube brand mark, and compact header as the mode chooser.

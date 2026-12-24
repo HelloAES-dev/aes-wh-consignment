@@ -4,13 +4,13 @@ const APPLICATION_MODES = Object.freeze({
   receiving: Object.freeze({
     icon: 'receive',
     eyebrow: 'ตรวจรับสินค้า',
-    title: 'รับเข้าสินค้าฝากขาย',
+    title: 'รับเข้าสินค้า',
     placeholder: 'โมดูลตรวจรับสินค้าจะพัฒนาในขั้นตอนถัดไป'
   }),
   withdrawal: Object.freeze({
     icon: 'withdraw',
     eyebrow: 'เบิกสินค้า',
-    title: 'ขอเบิกสินค้าฝากขาย',
+    title: 'เบิกใช้สินค้า',
     placeholder: 'โมดูลเบิกสินค้าจะพัฒนาในขั้นตอนถัดไป'
   }),
   inventory: Object.freeze({
