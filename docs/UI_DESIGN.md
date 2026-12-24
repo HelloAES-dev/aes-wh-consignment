@@ -214,7 +214,7 @@ can_withdraw = TRUE
     -> Withdrawal
 ```
 
-The home screen has one heading, `งานของคุณ`, and no sidebar. A thin gray rule
+The home screen has one heading, `เลือกส่วนงานของคุณ`, and no sidebar. A thin gray rule
 separates the cube mark from `AES VMI SYSTEM` in the compact app bar. Its mode
 groups are `หน้างาน` (receiving, withdrawal, inventory, returns) and
 `จัดการระบบ` (account management, ERP confirmation). A group is omitted when
