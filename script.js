@@ -2,23 +2,27 @@
 // decide authorization. Backend permission checks remain authoritative.
 const APPLICATION_MODES = Object.freeze({
   receiving: Object.freeze({
+    icon: 'receive',
     eyebrow: 'ตรวจรับสินค้า',
     title: 'รับเข้าสินค้าฝากขาย',
     description: 'สแกน Serial ของยางที่มาถึงคลังลูกค้า',
     placeholder: 'โมดูลตรวจรับสินค้าจะพัฒนาในขั้นตอนถัดไป'
   }),
   withdrawal: Object.freeze({
+    icon: 'withdraw',
     eyebrow: 'เบิกสินค้า',
     title: 'ขอเบิกสินค้าฝากขาย',
     description: 'สแกน Serial และส่งรูปถ่ายเพื่อขอเบิกสินค้า',
     placeholder: 'โมดูลเบิกสินค้าจะพัฒนาในขั้นตอนถัดไป'
   }),
   adminAccounts: Object.freeze({
+    icon: 'users',
     eyebrow: 'ผู้ดูแลระบบ',
     title: 'จัดการบัญชีผู้ใช้งาน',
     description: 'เพิ่มบัญชี กำหนดสิทธิ์ และเปิดหรือปิดการใช้งาน'
   }),
   adminErp: Object.freeze({
+    icon: 'document',
     eyebrow: 'ผู้ดูแลระบบ',
     title: 'ตรวจสอบรายการเปิดออเดอร์ ERP',
     description: 'ตรวจสอบรายการเบิกและยืนยันเมื่อเปิดออเดอร์เรียบร้อย'
@@ -194,12 +198,13 @@ function renderModeCards() {
     const mode = APPLICATION_MODES[modeKey];
     const button = document.createElement('button');
     const eyebrow = document.createElement('span');
+    const icon = createModeIcon(mode.icon);
     const title = document.createElement('strong');
     const description = document.createElement('span');
     const arrow = document.createElement('span');
 
     button.type = 'button';
-    button.className = 'mode-card';
+    button.className = `mode-card mode-card--${modeKey}`;
     button.dataset.mode = modeKey;
 
     eyebrow.className = 'mode-eyebrow';
@@ -211,7 +216,7 @@ function renderModeCards() {
     arrow.textContent = '→';
     arrow.setAttribute('aria-hidden', 'true');
 
-    button.append(eyebrow, title, description, arrow);
+    button.append(icon, eyebrow, title, description, arrow);
     button.addEventListener('click', () => openMode(modeKey));
     userInterface.modeGrid.append(button);
   });
@@ -224,7 +229,59 @@ function renderModeCards() {
   }
 }
 
+// SVG icons are built from fixed paths. Labels remain real text for assistive
+// technology, while the icon provides a quick visual cue for each mode.
+function createModeIcon(iconName) {
+  const iconPaths = {
+    receive: [
+      'M4 4h16v12H4z',
+      'M4 12h4l2 3h4l2-3h4',
+      'M12 3v7',
+      'm9 7 3 3 3-3'
+    ],
+    withdraw: [
+      'M4 4h16v12H4z',
+      'M4 12h4l2 3h4l2-3h4',
+      'M12 10v11',
+      'm9 18 3 3 3-3'
+    ],
+    users: [
+      'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2',
+      'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',
+      'M22 21v-2a4 4 0 0 0-3-3.87',
+      'M16 3.13a4 4 0 0 1 0 7.75'
+    ],
+    document: [
+      'M6 2h9l4 4v16H6z',
+      'M15 2v5h4',
+      'M9 12h6',
+      'M9 16h6'
+    ]
+  };
+  const wrapper = document.createElement('span');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+
+  wrapper.className = 'mode-icon';
+  wrapper.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.8');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+
+  (iconPaths[iconName] || []).forEach((pathData) => {
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', pathData);
+    svg.append(path);
+  });
+
+  wrapper.append(svg);
+  return wrapper;
+}
+
 function hideApplicationSections() {
+  document.body.classList.remove('is-home');
   userInterface.homeCard.classList.add('hidden');
   userInterface.modulePlaceholder.classList.add('hidden');
   userInterface.adminAccountSection.classList.add('hidden');
@@ -232,6 +289,7 @@ function hideApplicationSections() {
 
 function showHomeScreen() {
   hideApplicationSections();
+  document.body.classList.add('is-home');
   userInterface.homeCard.classList.remove('hidden');
 }
 

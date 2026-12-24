@@ -167,6 +167,12 @@ can_withdraw = TRUE
 Use large mode cards before introducing a sidebar. Add a sidebar only when the
 number of authorized screens makes persistent navigation useful.
 
+The current mode chooser uses a clean light background, centered choice
+heading, and large cards with distinct inline SVG icons for receiving,
+withdrawal, account management, and ERP confirmation. The icons are decorative;
+Thai text remains the accessible mode label. Cards reflow from four columns
+on wide screens to two and then one on narrow screens.
+
 ## Page organization
 
 The repository-root `index.html` remains the authenticated landing page and

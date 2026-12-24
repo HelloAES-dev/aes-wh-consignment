@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ตัวอย่างเอกสาร VMI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../pages/withdrawal-documents/documents.css">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <main class="print-app">
+    <header class="screen-controls">
+      <h1>ตัวอย่างเอกสาร VMI</h1>
+      <p>ข้อมูลตัวอย่างเท่านั้น · ไม่ใช่เอกสารที่บันทึกในระบบ</p>
+    </header>
+
+    <!-- Both samples use the same paper classes as the live print view. -->
+    <article class="paper">
+      <header class="paper-header">
+        <div class="company-block">
+          <img class="company-logo" src="../../assets/aes-logo-transparent.png" alt="AES">
+          <div class="company-details">
+            <strong>บริษัท เอ.อี.เอส.เอ็นเตอร์ไพรส์เซส จำกัด</strong>
+            <small>222/70 ถนนราชพฤกษ์ แขวงบางจาก เขตภาษีเจริญ กรุงเทพมหานคร 10160</small>
+            <small>เลขประจำตัวผู้เสียภาษี 0105562158956</small>
+          </div>
+        </div>
+        <h2>เอกสารยืนยัน<br>การเบิกสินค้า</h2>
+      </header>
+      <section class="metadata" aria-label="ข้อมูลลูกค้าและเอกสาร">
+        <dl>
+          <div><dt>ชื่อลูกค้า</dt><dd>บริษัท โรงงานตัวอย่าง จำกัด</dd></div>
+          <div><dt>ที่อยู่ลูกค้า</dt><dd>99 หมู่ 1 ตำบลตัวอย่าง อำเภอตัวอย่าง จังหวัดตัวอย่าง 10000</dd></div>
+          <div><dt>บัญชีผู้เบิกสินค้า</dt><dd>worker@example.com</dd></div>
+        </dl>
+        <dl>
+          <div><dt>วันที่</dt><dd>24/11/2026</dd></div>
+          <div><dt>เลขที่เอกสาร</dt><dd>ABR-EXAMPLE-001</dd></div>
+        </dl>
+      </section>
+      <table class="product-table">
+        <thead>
+          <tr><th>รหัสสินค้า</th><th>ชื่อสินค้า</th><th>หมายเลข Serial</th><th>จำนวน</th><th>สถานะ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2405827</td><td>ยางรถบรรทุก รุ่นตัวอย่าง</td><td>TN05200154</td><td>1</td><td>ถูกเบิกใช้</td></tr>
+          <tr><td></td><td></td><td>TN05200155</td><td>1</td><td>ถูกเบิกใช้</td></tr>
+          <tr><td>2405828</td><td>ยางรถบรรทุก รุ่นตัวอย่าง B</td><td>TN05200156</td><td>1</td><td>ถูกเบิกใช้</td></tr>
+        </tbody>
+      </table>
+      <footer class="signature-row">
+        <div><span class="signature-line"></span><strong>ผู้เบิกสินค้า</strong><small>วันที่ ....../....../......</small></div>
+        <div><span class="signature-line"></span><strong>ผู้รับสินค้า</strong><small>วันที่ ....../....../......</small></div>
+      </footer>
+    </article>
+
+    <article class="paper">
+      <header class="paper-header">
+        <div class="company-block">
+          <img class="company-logo" src="../../assets/aes-logo-transparent.png" alt="AES">
+          <div class="company-details">
+            <strong>บริษัท เอ.อี.เอส.เอ็นเตอร์ไพรส์เซส จำกัด</strong>
+            <small>222/70 ถนนราชพฤกษ์ แขวงบางจาก เขตภาษีเจริญ กรุงเทพมหานคร 10160</small>
+            <small>เลขประจำตัวผู้เสียภาษี 0105562158956</small>
+          </div>
+        </div>
+        <h2>เอกสารยืนยัน<br>การรับประกัน</h2>
+      </header>
+      <section class="metadata" aria-label="ข้อมูลลูกค้าและเอกสาร">
+        <dl>
+          <div><dt>ชื่อลูกค้า</dt><dd>บริษัท โรงงานตัวอย่าง จำกัด</dd></div>
+          <div><dt>ที่อยู่ลูกค้า</dt><dd>99 หมู่ 1 ตำบลตัวอย่าง อำเภอตัวอย่าง จังหวัดตัวอย่าง 10000</dd></div>
+          <div><dt>บัญชีผู้เบิกสินค้า</dt><dd>worker@example.com</dd></div>
+        </dl>
+        <dl>
+          <div><dt>วันที่</dt><dd>24/11/2026</dd></div>
+          <div><dt>เลขที่เอกสาร</dt><dd>ABR-EXAMPLE-001</dd></div>
+        </dl>
+      </section>
+      <table class="product-table">
+        <thead>
+          <tr><th>รหัสสินค้า</th><th>ชื่อสินค้า</th><th>หมายเลข Serial</th><th>สถานะรับประกัน</th><th>วันเริ่ม</th><th>วันสิ้นสุด</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2405827</td><td>ยางรถบรรทุก รุ่นตัวอย่าง</td><td>TN05200154</td><td>รับประกัน</td><td>24/11/2026</td><td>24/11/2031</td></tr>
+          <tr><td></td><td></td><td>TN05200155</td><td>รับประกัน</td><td>24/11/2026</td><td>24/11/2031</td></tr>
+          <tr><td>2405828</td><td>ยางรถบรรทุก รุ่นตัวอย่าง B</td><td>TN05200156</td><td>รับประกัน</td><td>24/11/2026</td><td>24/11/2031</td></tr>
+        </tbody>
+      </table>
+      <footer class="signature-row">
+        <div><span class="signature-line"></span><strong>ผู้เบิกสินค้า</strong><small>วันที่ ....../....../......</small></div>
+        <div><span class="signature-line"></span><strong>ผู้รับสินค้า</strong><small>วันที่ ....../....../......</small></div>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

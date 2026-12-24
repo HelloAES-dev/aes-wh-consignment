@@ -1,0 +1,11 @@
+/* Two independent A4 samples on the local review page. */
+.paper + .paper {
+  margin-top: 24px;
+}
+
+@media print {
+  .paper + .paper {
+    margin-top: 0;
+    break-before: page;
+  }
+}
