@@ -173,6 +173,13 @@ withdrawal, account management, and ERP confirmation. The icons are decorative;
 Thai text remains the accessible mode label. Cards reflow from four columns
 on wide screens to two and then one on narrow screens.
 
+The receiving and withdrawal worker pages use the same Kanit typeface,
+light theme, cube brand mark, and compact header as the mode chooser.
+Their scanner cards have a large decorative icon and a distinct accent color:
+green for receiving and blue for withdrawal. The scanner input remains the
+primary action, with the back-to-menu link visible in the header. Internal
+account management and ERP confirmation screens retain their existing layout.
+
 ## Page organization
 
 The repository-root `index.html` remains the authenticated landing page and

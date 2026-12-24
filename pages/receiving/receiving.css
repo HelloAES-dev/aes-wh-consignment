@@ -8,6 +8,19 @@
   align-items: center;
 }
 
+.worker-page--receiving .brand-mark {
+  background: #188647;
+}
+
+.worker-page--receiving .worker-scan-icon {
+  color: #188647;
+  background: #e0f3e7;
+}
+
+.worker-page--receiving .scanner-card {
+  border-left-color: #188647;
+}
+
 .header-back-link,
 .primary-link {
   display: inline-flex;
@@ -27,6 +40,11 @@
 .primary-link:focus-visible {
   outline: 3px solid rgba(26, 111, 224, 0.22);
   outline-offset: 2px;
+}
+
+.header-back-link:hover {
+  background: #e2efff;
+  border-color: var(--accent-blue);
 }
 
 .access-card {

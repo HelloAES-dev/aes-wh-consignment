@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#123d38">
+  <meta name="theme-color" content="#f5f7fa">
   <meta
     name="description"
     content="ระบบสแกนและบันทึกการเบิกสินค้าฝากขาย"
@@ -22,13 +22,22 @@
   <link rel="stylesheet" href="withdrawal.css">
 </head>
 
-<body>
+<body class="worker-page worker-page--withdrawal">
   <main class="app-shell withdrawal-shell">
-    <header class="app-header withdrawal-header">
-      <div>
-        <p class="header-eyebrow">AES VMI SYSTEM</p>
-        <h1>ระบบบริหารจัดการสินค้าคงคลัง</h1>
-        <p>เบิกสินค้าฝากขาย · สแกน Serial ถ่ายรูป และส่งรายการ</p>
+    <header class="app-header withdrawal-header worker-header">
+      <div class="brand-identity">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+            <path d="m12 2 9 5-9 5-9-5 9-5Z"></path>
+            <path d="M3 7v10l9 5 9-5V7"></path>
+            <path d="M12 12v10"></path>
+          </svg>
+        </span>
+        <div>
+          <p class="header-eyebrow">AES VMI SYSTEM</p>
+          <h1>ระบบบริหารจัดการสินค้าคงคลัง</h1>
+          <p>เบิกสินค้าฝากขาย · สแกน Serial ถ่ายรูป และส่งรายการ</p>
+        </div>
       </div>
       <a class="header-back-link" href="../../">← เมนูหลัก</a>
     </header>
@@ -66,8 +75,19 @@
 
       <!-- The scanner adds only backend-verified tires to the draft batch. -->
       <section class="card scanner-card">
-        <p class="eyebrow">ขั้นตอนที่ 1</p>
-        <h2>สแกนหมายเลข Serial</h2>
+        <div class="worker-section-heading">
+          <span class="worker-scan-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16v12H4z"></path>
+              <path d="M12 10v11"></path>
+              <path d="m9 18 3 3 3-3"></path>
+            </svg>
+          </span>
+          <div>
+            <p class="eyebrow">ขั้นตอนที่ 1</p>
+            <h2>สแกนหมายเลข Serial</h2>
+          </div>
+        </div>
         <p class="scanner-instruction">
           สแกนยางหนึ่งเส้น แล้วถ่ายรูปก่อนเพิ่มเส้นถัดไป
         </p>
