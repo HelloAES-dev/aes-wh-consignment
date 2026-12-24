@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <meta name="description" content="พื้นที่เตรียมระบบคืนสินค้าฝากขาย">
+  <title>คืนสินค้าเข้าคลัง | AES VMI SYSTEM</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="returns.css">
+</head>
+
+<body class="worker-page customer-page returns-page">
+  <main class="app-shell returns-shell">
+    <header class="app-header worker-header">
+      <div class="brand-identity">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+            <path d="m12 2 9 5-9 5-9-5 9-5Z"></path>
+            <path d="M3 7v10l9 5 9-5V7"></path>
+            <path d="M12 12v10"></path>
+          </svg>
+        </span>
+        <div>
+          <p class="header-eyebrow">AES VMI SYSTEM</p>
+          <h1>ระบบบริหารจัดการสินค้าคงคลัง</h1>
+          <p>คืนสินค้าเข้าคลังลูกค้า</p>
+        </div>
+      </div>
+      <a class="header-back-link" href="../../">← เมนูหลัก</a>
+    </header>
+
+    <section id="accessCard" class="card access-card">
+      <p class="eyebrow">กำลังตรวจสอบสิทธิ์</p>
+      <h2 id="accessTitle">กรุณารอสักครู่</h2>
+      <p id="accessMessage" class="hint">ระบบกำลังตรวจสอบบัญชีของคุณ</p>
+      <a id="signInLink" class="primary-link hidden" href="../../">
+        กลับไปลงชื่อเข้าใช้
+      </a>
+    </section>
+
+    <!-- This page has no scanner, submit button, or inventory write. -->
+    <section id="returnApplication" class="hidden">
+      <nav class="customer-navigation" aria-label="เมนูลูกค้า">
+        <a href="../../">เมนูหลัก</a>
+        <a href="../inventory/">สินค้าคงเหลือ</a>
+        <a href="../withdrawal/">เบิกสินค้า</a>
+        <a href="../returns/" aria-current="page">คืนสินค้า</a>
+      </nav>
+
+      <section class="card return-placeholder" aria-labelledby="returnTitle">
+        <span class="return-icon" aria-hidden="true">↩</span>
+        <p class="eyebrow">เตรียมเปิดใช้งาน</p>
+        <h2 id="returnTitle">ระบบคืนสินค้ายังไม่เปิดใช้งาน</h2>
+        <p>
+          ขณะนี้ยังไม่สามารถบันทึกการคืนยางผ่านหน้านี้ได้
+          กรุณาติดต่อผู้ดูแลระบบหากต้องการคืนสินค้า
+        </p>
+        <a class="primary-link" href="../inventory/">ดูสินค้าคงเหลือ</a>
+      </section>
+    </section>
+  </main>
+
+  <script src="../../assets/app-config.js"></script>
+  <script src="../../assets/auth-session.js"></script>
+  <script src="returns.js"></script>
+</body>
+
+</html>

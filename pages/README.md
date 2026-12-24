@@ -8,6 +8,8 @@ one focused directory under `pages/`.
 pages/
 ├── receiving/       Sugar-mill tire receiving
 ├── withdrawal/      Customer tire withdrawal
+├── inventory/       Read-only customer stock by product and serial
+├── returns/         Authenticated return placeholder; no inventory write
 ├── admin-accounts/  Authorized-account management
 └── admin-erp/       ERP confirmation queue
 ```
@@ -15,9 +17,10 @@ pages/
 The receiving module is implemented and its core workflow has passed manual
 Google Sheets and mobile tests. The withdrawal module includes serial lookup,
 camera-photo compression and upload, and batch submission; its first complete
-end-to-end test has passed. The Admin ERP module contains the authenticated
-pending queue and approval interface and still requires deployed acceptance
-testing. Account management currently remains embedded in the root application.
+end-to-end test has passed. Customer inventory reads available stock without
+editing the Sheet, and the return page has no transaction action. The Admin ERP
+module contains the authenticated pending queue and approval interface.
+Account management currently remains embedded in the root application.
 Do not place Apps Script backend files here.
 
 Each completed module follows this naming convention:

@@ -774,8 +774,34 @@ function confirmNewBatch() {
   }
 }
 
+// Customer navigation must not discard an unsent scanned batch silently.
+function confirmLeavingDraft(event) {
+  if (event.currentTarget.getAttribute('aria-current') === 'page') {
+    event.preventDefault();
+    return;
+  }
+
+  const hasUnsentDraft = draftItems.size > 0 &&
+    userInterface.successCard.classList.contains('hidden');
+
+  if (!hasUnsentDraft) {
+    return;
+  }
+
+  const confirmed = window.confirm(
+    'ยังไม่ได้ส่งรายการเบิกสินค้า หากออกจากหน้านี้ รายการที่สแกนไว้จะหายไป ต้องการออกหรือไม่?'
+  );
+
+  if (!confirmed) {
+    event.preventDefault();
+  }
+}
+
 window.addEventListener('load', initializeWithdrawalPage);
 window.addEventListener('beforeunload', releasePhotoPreviewUrls);
+document.querySelectorAll('.customer-navigation a').forEach((link) => {
+  link.addEventListener('click', confirmLeavingDraft);
+});
 userInterface.scannerForm.addEventListener('submit', handleScannerSubmit);
 userInterface.photoInput.addEventListener('change', handlePhotoSelection);
 userInterface.submitBatchButton.addEventListener('click', handleBatchSubmission);

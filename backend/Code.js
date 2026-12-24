@@ -176,6 +176,11 @@ function doPost(event) {
           return lookupWithdrawalSerial(payload, authorizedUser);
         });
 
+      case 'listCustomerInventory':
+        return handleWithdrawalAction(authorizedUser, function () {
+          return listCustomerInventory(authorizedUser);
+        });
+
       case 'uploadWithdrawalPhoto':
         return handleWithdrawalAction(authorizedUser, function () {
           return uploadWithdrawalPhoto(payload, authorizedUser);

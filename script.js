@@ -15,6 +15,18 @@ const APPLICATION_MODES = Object.freeze({
     description: 'สแกน Serial และส่งรูปถ่ายเพื่อขอเบิกสินค้า',
     placeholder: 'โมดูลเบิกสินค้าจะพัฒนาในขั้นตอนถัดไป'
   }),
+  inventory: Object.freeze({
+    icon: 'inventory',
+    eyebrow: 'ข้อมูลสินค้าของคุณ',
+    title: 'สินค้าคงเหลือ',
+    description: 'ดูจำนวนยางที่พร้อมใช้และหมายเลข Serial'
+  }),
+  returns: Object.freeze({
+    icon: 'return',
+    eyebrow: 'เตรียมเปิดใช้งาน',
+    title: 'คืนสินค้าเข้าคลัง',
+    description: 'พื้นที่สำหรับการคืนยางหลังเบิกสินค้า'
+  }),
   adminAccounts: Object.freeze({
     icon: 'users',
     eyebrow: 'ผู้ดูแลระบบ',
@@ -256,6 +268,18 @@ function createModeIcon(iconName) {
       'M15 2v5h4',
       'M9 12h6',
       'M9 16h6'
+    ],
+    inventory: [
+      'M3 7h18v14H3z',
+      'M3 7l3-4h12l3 4',
+      'M8 12h8',
+      'M8 16h8'
+    ],
+    return: [
+      'M4 4v6h6',
+      'M4 10a8 8 0 1 1 2 9',
+      'M9 12h7',
+      'm12 9-3 3 3 3'
     ]
   };
   const wrapper = document.createElement('span');
@@ -315,6 +339,16 @@ function openMode(modeKey) {
     return;
   }
 
+  if (modeKey === 'inventory') {
+    window.location.assign('pages/inventory/');
+    return;
+  }
+
+  if (modeKey === 'returns') {
+    window.location.assign('pages/returns/');
+    return;
+  }
+
   if (modeKey === 'adminErp') {
     window.location.assign('pages/admin-erp/');
     return;
@@ -356,7 +390,9 @@ function getAllowedModes(permissions = {}) {
   }
 
   if (permissions.can_withdraw) {
+    allowedModes.push('inventory');
     allowedModes.push('withdrawal');
+    allowedModes.push('returns');
   }
 
   if (permissions.is_admin) {

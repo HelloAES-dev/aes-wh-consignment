@@ -85,6 +85,11 @@ WITHDRAWN
 VOID
 ```
 
+The customer stock page is a read-only view of this sheet. It groups only
+`RECEIVED` rows for the authenticated account's `customer_id` by product code,
+then displays each tire's serial and lot. It adds no Sheet columns or new tab.
+The return page does not yet create records or change inventory status.
+
 There is no manual `SHIPPED` transition in the first version. Warehouse staff
 register the tire as `READY_TO_SHIP`; the receiving scan at the customer site
 is the trusted physical-arrival event and changes it to `RECEIVED`.

@@ -16,6 +16,8 @@ implemented and has passed the first deployed acceptance test with two
 withdrawal batches. Google Chat notification and its Admin-ERP delivery-status
 indicators are implemented. A fresh `TEST-003` withdrawal passed the first
 Chat delivery test; multi-product, failure, and Admin-link tests remain.
+The pre-Supabase customer navigation, read-only stock screen, and return
+placeholder are implemented locally and await deployed mobile acceptance tests.
 
 ## Purpose
 
@@ -33,6 +35,7 @@ Warehouse shipment
 - Warehouse staff: create consignment item records before shipment.
 - Sugar-mill checker: scan every tire QR code when tires arrive.
 - Customer user: scan a tire serial number, attach a photo, and submit a withdrawal request.
+- Customer user: view available tires by product and expand each product's serials.
 - Admin: manage accounts and confirm completed ERP orders for withdrawals.
 
 ## Current technical constraints
@@ -54,6 +57,11 @@ Warehouse shipment
 - A submitted withdrawal can open read-only A4 withdrawal and warranty
   documents. Their ABR reference comes from `abr_num` in the inventory and
   withdrawal sheets; the current customer address comes from the master.
+- Customer stock is a read-only view of `RECEIVED` tires filtered by the
+  authenticated customer's ID. The return page is an informational placeholder
+  and cannot change inventory.
+- A PR attachment per withdrawal submission remains a design decision and is
+  not collected by the current prototype.
 
 Required Apps Script properties:
 
@@ -136,6 +144,8 @@ script.js
 pages/
 ├── receiving/
 ├── withdrawal/       # Scan, photo upload, and batch submission
+├── inventory/        # Read-only customer stock and serials
+├── returns/          # Return placeholder with no write action
 ├── withdrawal-documents/ # Read-only withdrawal and warranty papers
 ├── admin-accounts/
 └── admin-erp/        # Pending withdrawal queue and ERP confirmation
@@ -162,6 +172,7 @@ backend/
 ├── ChatService.js          # Grouped Google Chat notification and audit state
 ├── ReceivingService.js     # Consignment receiving workflow
 ├── WithdrawalService.js    # Customer withdrawal workflow
+├── InventoryService.js     # Read-only customer stock summary
 ├── WithdrawalDocumentService.js # Authorized print data for both papers
 ├── SheetRepository.js      # Google Sheets access and row mapping
 ├── DriveService.js         # Withdrawal-photo validation

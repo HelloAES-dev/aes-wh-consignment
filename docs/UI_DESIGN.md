@@ -66,6 +66,32 @@ Withdrawal controls distinguish two cancellation scopes:
 Already-uploaded temporary photos are not deleted automatically by these local
 draft actions; the backend keeps uploaded files auditable in the Shared Drive.
 
+Customer navigation links the home screen, stock view, withdrawal, and a
+return placeholder. On phones it stays at the bottom with large touch targets;
+on wider screens it appears as a compact row above the workflow. The scanner
+remains the primary withdrawal action. A navigation link asks for confirmation
+before discarding an unsent scanned batch.
+
+## Customer stock screen
+
+The read-only stock screen shows the authenticated customer's available tire
+count and one card per product code. Each card shows the product name and tire
+quantity. Expanding it reveals serial and lot numbers without another backend
+request. Search accepts a product code, product name, or serial. Empty and
+connection-failure states have explicit messages and a reload button.
+
+Only `RECEIVED` tires appear as available stock. Customer identity is resolved
+by the backend; the browser does not submit a customer ID for this query.
+
+## Return placeholder and optional PR
+
+The return destination is visible to customer withdrawal accounts but clearly
+states that returns cannot be recorded yet. It contains no scanner or submit
+button. The future return actor is a withdrawal-authorized customer user.
+
+One optional PR image per withdrawal submission is a provisional design idea.
+No upload control is shown until its workflow and storage rules are agreed.
+
 ## Receiving screen
 
 The receiving screen is continuous scan mode, not a list that requires clicking each item.

@@ -558,6 +558,16 @@ button:focus-visible {
   background: #e2efff;
 }
 
+.mode-card--inventory .mode-icon {
+  color: #0d8277;
+  background: #dff4f0;
+}
+
+.mode-card--returns .mode-icon {
+  color: #8a5a22;
+  background: #fff0da;
+}
+
 .mode-card--adminAccounts .mode-icon {
   color: #803dc4;
   background: #eee2fb;
@@ -594,6 +604,69 @@ button:focus-visible {
 
 .is-home #homeCard .hint {
   font-size: 1rem;
+}
+
+/* Customer navigation becomes a thumb-friendly bar on narrow screens. */
+.customer-navigation {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.customer-navigation a {
+  display: grid;
+  min-height: 48px;
+  padding: 9px 5px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  place-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.customer-navigation a[aria-current="page"] {
+  color: var(--accent-blue);
+  background: #eaf3ff;
+  border-color: #93bdf5;
+}
+
+.customer-navigation a:focus-visible {
+  outline: 3px solid rgba(26, 111, 224, 0.28);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .customer-page .app-shell {
+    padding-bottom: 100px;
+  }
+
+  .customer-navigation {
+    position: fixed;
+    z-index: 20;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    gap: 4px;
+    padding: 8px max(8px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left));
+    margin: 0;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 -5px 20px rgba(31, 49, 68, 0.08);
+  }
+
+  .customer-navigation a {
+    min-height: 52px;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    border-color: transparent;
+  }
 }
 
 /* ---------- Section navigation and buttons ---------- */
@@ -813,7 +886,7 @@ button:focus-visible {
 
 @media (min-width: 960px) {
   .is-home .mode-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   }
 }
 

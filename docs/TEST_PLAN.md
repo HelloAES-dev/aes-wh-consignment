@@ -79,6 +79,24 @@ Shared Drive folder, and `chat_notification_status = PENDING`. The source test
 row did not contain ORD or product snapshot values, so those fields remained
 blank as expected. Retry, multi-item, rejection, and Chat tests remain open.
 
+## Customer inventory and navigation
+
+| ID | Scenario | Expected result | Status |
+|---|---|---|---|
+| INV-001 | Customer opens My stock | Only that customer's `RECEIVED` tires are grouped by product with correct quantities | NOT_RUN |
+| INV-002 | Customer expands a product | Its serial and lot numbers appear without another backend request | NOT_RUN |
+| INV-003 | Customer searches by code, name, or serial | Matching product cards appear; no Sheet rows change | NOT_RUN |
+| INV-004 | Another customer calls the inventory action | That customer receives only their own stock | NOT_RUN |
+| INV-005 | Account lacks withdrawal permission or customer ID | Backend rejects the inventory request | NOT_RUN |
+| INV-006 | Inventory request fails on mobile | Clear error appears and Reload can try again | NOT_RUN |
+| NAV-001 | Customer moves between home, stock, and withdrawal on phone | Navigation remains readable and the active page is identified | NOT_RUN |
+| NAV-002 | Customer opens Return | Informational page appears with no scan, submit, or inventory write | NOT_RUN |
+| NAV-003 | Customer taps navigation with an unsent withdrawal batch | Confirmation appears; Cancel keeps the draft and page | NOT_RUN |
+
+The owner reported a successful full withdrawal, Admin-link, and document-print
+walkthrough. The new inventory and navigation cases require deployed testing
+after the frontend and Apps Script changes are synchronized.
+
 ## Admin ERP confirmation
 
 | ID | Scenario | Expected result | Status |

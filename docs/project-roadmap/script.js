@@ -119,6 +119,30 @@ const roadmapPhases = [
         title: 'Write the withdrawal transaction',
         detail:
           'Resolve ORD, lot, product, and customer values on the backend and create a SUBMITTED record.'
+      },
+      {
+        id: 'customer-navigation',
+        title: 'Polish customer navigation for phone use',
+        detail:
+          'Connect home, stock, withdrawal, and the return placeholder with clear mobile navigation.'
+      },
+      {
+        id: 'customer-inventory',
+        title: 'Show available customer stock by product and serial',
+        detail:
+          'Read only the signed-in customer’s RECEIVED tires, with grouped quantities and expandable serials.'
+      },
+      {
+        id: 'customer-return-shell',
+        title: 'Open the return destination without inventory changes',
+        detail:
+          'Show an authenticated informational page until the return transaction rules are finalized.'
+      },
+      {
+        id: 'customer-pr-decision',
+        title: 'Decide the optional PR document rule',
+        detail:
+          'Confirm whether one PR belongs to each withdrawal submission before adding an upload control.'
       }
     ]
   },

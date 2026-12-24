@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="withdrawal.css">
 </head>
 
-<body class="worker-page worker-page--withdrawal">
+<body class="worker-page worker-page--withdrawal customer-page">
   <main class="app-shell withdrawal-shell">
     <header class="app-header withdrawal-header worker-header">
       <div class="brand-identity">
@@ -55,6 +55,14 @@
     </section>
 
     <section id="withdrawalApplication" class="hidden">
+      <!-- Keep customer destinations visible without crowding the scanner. -->
+      <nav class="customer-navigation" aria-label="เมนูลูกค้า">
+        <a href="../../">เมนูหลัก</a>
+        <a href="../inventory/">สินค้าคงเหลือ</a>
+        <a href="../withdrawal/" aria-current="page">เบิกสินค้า</a>
+        <a href="../returns/">คืนสินค้า</a>
+      </nav>
+
       <section class="session-bar">
         <div>
           <span>ผู้เบิกสินค้า</span>

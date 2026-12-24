@@ -7,7 +7,7 @@
  */
 window.projectProgress = Object.freeze({
   projectName: 'wh-consignment',
-  lastReviewed: '2026-11-24',
+  lastReviewed: '2026-12-24',
   taskStatus: Object.freeze({
     'warehouse-scope': 'done',
     'warehouse-erp-cleaning': 'planned',
@@ -26,6 +26,10 @@ window.projectProgress = Object.freeze({
     'withdrawal-submit': 'done',
     'withdrawal-photo': 'done',
     'withdrawal-log': 'done',
+    'customer-navigation': 'in_progress',
+    'customer-inventory': 'in_progress',
+    'customer-return-shell': 'in_progress',
+    'customer-pr-decision': 'planned',
 
     'admin-bootstrap': 'done',
     'admin-accounts': 'in_progress',

@@ -304,6 +304,25 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  /* The signed-in email gets a full row instead of being clipped on phones. */
+  .session-bar > div:first-child {
+    grid-column: 1 / -1;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .session-bar > div:first-child strong {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    white-space: normal;
+  }
+
+  .session-bar > button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
   .scanner-input-row {
     grid-template-columns: 1fr;
   }

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <meta name="description" content="ดูสินค้าคงเหลือในคลังลูกค้าตามหมายเลข Serial">
+  <title>สินค้าคงเหลือ | AES VMI SYSTEM</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="inventory.css">
+</head>
+
+<body class="worker-page customer-page inventory-page">
+  <main class="app-shell inventory-shell">
+    <header class="app-header worker-header">
+      <div class="brand-identity">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+            <path d="m12 2 9 5-9 5-9-5 9-5Z"></path>
+            <path d="M3 7v10l9 5 9-5V7"></path>
+            <path d="M12 12v10"></path>
+          </svg>
+        </span>
+        <div>
+          <p class="header-eyebrow">AES VMI SYSTEM</p>
+          <h1>ระบบบริหารจัดการสินค้าคงคลัง</h1>
+          <p>สินค้าคงเหลือในคลังลูกค้า</p>
+        </div>
+      </div>
+      <a class="header-back-link" href="../../">← เมนูหลัก</a>
+    </header>
+
+    <!-- No customer data appears until the backend confirms the session. -->
+    <section id="accessCard" class="card access-card">
+      <p class="eyebrow">กำลังตรวจสอบสิทธิ์</p>
+      <h2 id="accessTitle">กรุณารอสักครู่</h2>
+      <p id="accessMessage" class="hint">ระบบกำลังตรวจสอบบัญชีของคุณ</p>
+      <a id="signInLink" class="primary-link hidden" href="../../">
+        กลับไปลงชื่อเข้าใช้
+      </a>
+    </section>
+
+    <section id="inventoryApplication" class="hidden">
+      <nav class="customer-navigation" aria-label="เมนูลูกค้า">
+        <a href="../../">เมนูหลัก</a>
+        <a href="../inventory/" aria-current="page">สินค้าคงเหลือ</a>
+        <a href="../withdrawal/">เบิกสินค้า</a>
+        <a href="../returns/">คืนสินค้า</a>
+      </nav>
+
+      <section class="inventory-intro">
+        <div>
+          <p class="eyebrow">คลังสินค้าของคุณ</p>
+          <h2>สินค้าพร้อมเบิก</h2>
+          <p>ดูจำนวนยางแต่ละรุ่น แล้วแตะเพื่อดูหมายเลข Serial</p>
+        </div>
+        <div class="inventory-total" aria-live="polite">
+          <strong id="totalTires">—</strong>
+          <span>เส้นพร้อมเบิก</span>
+        </div>
+      </section>
+
+      <section class="card inventory-panel" aria-labelledby="inventoryHeading">
+        <div class="inventory-panel-heading">
+          <div>
+            <p class="eyebrow">สินค้าคงเหลือ</p>
+            <h2 id="inventoryHeading">รายการสินค้า</h2>
+            <p id="customerLabel" class="inventory-customer"></p>
+          </div>
+          <button id="refreshButton" class="outline-button" type="button">
+            โหลดใหม่
+          </button>
+        </div>
+
+        <label for="inventorySearch">ค้นหาสินค้า หรือ Serial</label>
+        <input
+          id="inventorySearch"
+          type="search"
+          autocomplete="off"
+          placeholder="รหัสสินค้า ชื่อสินค้า หรือ Serial"
+        >
+
+        <p id="inventoryStatus" class="inventory-status" role="status" aria-live="polite"></p>
+        <div id="productList" class="product-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="../../assets/app-config.js"></script>
+  <script src="../../assets/auth-session.js"></script>
+  <script src="inventory.js"></script>
+</body>
+
+</html>

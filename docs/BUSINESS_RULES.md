@@ -75,6 +75,22 @@ The backend is authoritative. The browser may collect input, but it must not dec
 18. The batch is all-or-nothing: if any serial, ownership, status, or photo
     validation fails, no inventory row changes to `WITHDRAWN`.
 
+## Customer inventory and planned returns
+
+1. An active account needs `can_withdraw = TRUE` and a linked `customer_id` to
+   view customer inventory.
+2. The backend derives `customer_id` from the verified account, never from a
+   browser-supplied parameter. It returns only that customer's `RECEIVED`
+   consignment items as available stock.
+3. Expanding a product or searching its serials is read-only and makes no
+   inventory status change.
+4. The return page is a placeholder. It has no scan, submit, or write action.
+   A future return will be confirmed by a user with withdrawal access, with
+   an auditable transaction linked to the original withdrawal.
+5. An optional PR image is proposed for each withdrawal submission, but its
+   exact requirement and storage rules remain undecided. The current flow
+   does not collect it.
+
 ## Withdrawal and warranty papers
 
 1. A customer may open both papers immediately after a successful `SUBMITTED`
