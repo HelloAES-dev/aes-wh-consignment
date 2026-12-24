@@ -45,6 +45,18 @@ The receiving and authentication tests marked `PASS` were manually verified on
 the deployed mobile receiving page. The remaining reliability tests must be
 completed before production deployment.
 
+## Receiving confirmation paper
+
+| ID | Scenario | Expected result | Status |
+|---|---|---|---|
+| RCP-001 | One tire on an ABR remains READY_TO_SHIP | Received/expected count appears; paper and Print stay hidden | NOT_RUN |
+| RCP-002 | Every active ABR tire is received | One product-level receipt shows actual quantities, customer, ABR, and receiving date | NOT_RUN |
+| RCP-003 | A received tire was later withdrawn | Earlier `received_at` still permits the complete receipt | NOT_RUN |
+| RCP-004 | Another customer opens the receipt by serial | Backend denies access to the document | NOT_RUN |
+| RCP-005 | Duplicate scan or VOID row exists | Duplicate does not inflate totals; VOID row is excluded | NOT_RUN |
+| RCP-006 | Checker prints the receipt | Two blank signature spaces appear; printing changes no Sheet rows | NOT_RUN |
+| RCP-007 | Warehouse ABR registration is complete before receiving | Expected tire count matches the physical trip and delivery note | NOT_RUN |
+
 ## Customer withdrawal
 
 | ID | Scenario | Expected result | Status |
@@ -164,7 +176,7 @@ approval remain open tests.
 |---|---|---|---|
 | DOC-001 | Submitted customer opens print link | Two authenticated A4 previews use the saved batch | NOT_RUN |
 | DOC-002 | Another customer opens the batch URL | Backend denies document data | NOT_RUN |
-| DOC-003 | Several serials share one product | Code and name appear once; every serial appears | NOT_RUN |
+| DOC-003 | Several serials share one product | Code and name repeat on every serial row | NOT_RUN |
 | DOC-004 | 29 February withdrawal | Five-year warranty ends on 1 March | NOT_RUN |
 | DOC-005 | Print either paper | Only selected paper prints; Sheet rows remain unchanged | NOT_RUN |
 

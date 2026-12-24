@@ -21,6 +21,30 @@
   border-left-color: #188647;
 }
 
+.receiving-document-link {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  margin-top: 18px;
+  color: #176443;
+  font-weight: 600;
+  text-decoration: none;
+  background: #e5f5ee;
+  border: 1px solid #bde6ce;
+  border-radius: 9px;
+}
+
+.receiving-document-link:hover {
+  background: #d8f0e3;
+}
+
+.receiving-document-link:focus-visible {
+  outline: 3px solid rgba(24, 134, 71, 0.28);
+  outline-offset: 2px;
+}
+
 .header-back-link,
 .primary-link {
   display: inline-flex;

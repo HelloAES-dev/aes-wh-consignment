@@ -97,6 +97,12 @@ const roadmapPhases = [
           'Write RECEIVED, DUPLICATE, NOT_FOUND, WRONG_CUSTOMER, or other defined outcomes.'
       },
       {
+        id: 'receiving-confirmation-paper',
+        title: 'Print confirmation after a complete ABR trip',
+        detail:
+          'Require every active serial to be received, then show actual product totals and two signature spaces.'
+      },
+      {
         id: 'withdrawal-auth',
         title: 'Authenticate the customer before withdrawal',
         detail:

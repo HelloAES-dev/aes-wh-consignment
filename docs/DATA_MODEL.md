@@ -231,6 +231,15 @@ The backend stores it as `receiving_id` with an `RCV-` prefix, so retrying the
 same request cannot append a second log row or repeat the inventory transition.
 `receiving_batch_id` groups all scans performed during one receiving session.
 
+The receiving confirmation is derived from `MAIN : สินค้าฝากขาย`; it has no
+new Sheet tab. One ABR is one delivery trip. Its active rows are the expected
+tires, and every row must have a valid `received_at` with status `RECEIVED` or
+`WITHDRAWN` before the paper can be printed. The product table totals actual
+accepted serials. The customer name and address come from `MASTER : Customer`.
+This completion check assumes warehouse registration has already written the
+full ABR trip to `MAIN`; it does not compare against a separate delivery-note
+quantity in the warehouse application.
+
 ## Master data sources
 
 ### Sheet: `MASTER : Stock By Lot`

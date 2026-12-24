@@ -1,0 +1,85 @@
+/* Screen-only lookup controls stay outside the printable paper. */
+.screen-description {
+  color: #586575;
+  line-height: 1.5;
+}
+
+.receipt-lookup-form {
+  display: grid;
+  gap: 7px;
+  margin: 16px 0;
+}
+
+.receipt-lookup-form label {
+  font-weight: 500;
+}
+
+.receipt-lookup-row {
+  display: flex;
+  gap: 8px;
+}
+
+.receipt-lookup-row input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 9px 12px;
+  font: 600 16px ui-monospace, "Cascadia Code", "Courier New", monospace;
+  text-transform: uppercase;
+  border: 1px solid #aab2ba;
+  border-radius: 6px;
+}
+
+.receipt-lookup-row button {
+  flex: 0 0 auto;
+}
+
+#documentStatus {
+  min-height: 1.5em;
+  color: #465467;
+}
+
+#documentStatus.is-error {
+  color: #b42318;
+}
+
+/* The delivery-note product totals are repeated on each product row. */
+.product-table th:nth-child(1) {
+  width: 20%;
+}
+
+.product-table th:nth-child(2) {
+  width: 48%;
+}
+
+.product-table th:nth-child(3),
+.product-table th:nth-child(4) {
+  width: 16%;
+}
+
+.product-table td:nth-child(3),
+.product-table td:nth-child(4) {
+  text-align: center;
+}
+
+.receipt-signatures div {
+  gap: 2px;
+}
+
+@media (max-width: 520px) {
+  .receipt-lookup-row {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 760px) {
+  .screen-controls {
+    min-width: 0;
+  }
+}
+
+@media print {
+  .screen-controls {
+    display: none;
+  }
+}

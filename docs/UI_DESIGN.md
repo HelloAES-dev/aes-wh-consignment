@@ -49,7 +49,8 @@ two document choices: `เอกสารยืนยันการเบิก
 header top/bottom rules, and one bottom rule after the final item. There are
 no horizontal rules between item rows. Only the selected paper prints. The customer block uses
 the current master address; both papers share the ABR number, email, and
-serial-level product rows. Signatures are `ผู้เบิกสินค้า` and `ผู้รับสินค้า`.
+serial-level product rows. Product code and name appear on every serial row.
+Signatures are `ผู้เบิกสินค้า` and `ผู้รับสินค้า`.
 
 The implemented mobile workflow verifies each scanned serial with the backend
 before adding it to the draft batch. Selecting or taking a photo automatically
@@ -118,6 +119,14 @@ it never deletes Sheet records.
 An accepted scan changes the matching inventory item from `READY_TO_SHIP` to
 `RECEIVED`. There is no manual shipment button for a driver or warehouse
 worker.
+
+The receiving screen links to a separate read-only confirmation paper. The
+checker enters any serial from the ABR; the latest accepted scan is prefilled
+for convenience. The backend shows a received/expected count and hides the
+paper until every active tire on that ABR is received. The A4 paper follows
+the AES delivery-note design with product-level actual quantities and two
+signature spaces: `ผู้ส่งมอบสินค้า` and `ผู้ตรวจรับสินค้า`. Each signer can
+write a name, position, and date. Printing has no write side effect.
 
 ## Admin screen
 

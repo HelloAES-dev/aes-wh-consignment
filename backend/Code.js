@@ -161,6 +161,11 @@ function doPost(event) {
           return receiveConsignmentSerial(payload, authorizedUser);
         });
 
+      case 'getReceivingConfirmation':
+        return handleReceivingAction(authorizedUser, function () {
+          return getReceivingConfirmation(payload, authorizedUser);
+        });
+
       case 'submitWithdrawalBatch':
         return handleWithdrawalAction(authorizedUser, function () {
           return submitWithdrawalBatch(payload, authorizedUser);

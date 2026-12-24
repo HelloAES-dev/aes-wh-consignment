@@ -57,6 +57,9 @@ Warehouse shipment
 - A submitted withdrawal can open read-only A4 withdrawal and warranty
   documents. Their ABR reference comes from `abr_num` in the inventory and
   withdrawal sheets; the current customer address comes from the master.
+- Receiving checkers can preview and print a read-only A4 receiving
+  confirmation after every active tire on the ABR has been received. One ABR
+  represents one trip, and the paper totals actual received tires by product.
 - Customer stock is a read-only view of `RECEIVED` tires filtered by the
   authenticated customer's ID. The return page is an informational placeholder
   and cannot change inventory.
@@ -143,6 +146,7 @@ style.css
 script.js
 pages/
 ├── receiving/
+├── receiving-documents/ # Complete-ABR receiving confirmation paper
 ├── withdrawal/       # Scan, photo upload, and batch submission
 ├── inventory/        # Read-only customer stock and serials
 ├── returns/          # Return placeholder with no write action
@@ -171,6 +175,7 @@ backend/
 ├── AdminApprovalService.js # Admin ERP queue and batch confirmation
 ├── ChatService.js          # Grouped Google Chat notification and audit state
 ├── ReceivingService.js     # Consignment receiving workflow
+├── ReceivingDocumentService.js # Read-only complete-ABR receipt
 ├── WithdrawalService.js    # Customer withdrawal workflow
 ├── InventoryService.js     # Read-only customer stock summary
 ├── WithdrawalDocumentService.js # Authorized print data for both papers

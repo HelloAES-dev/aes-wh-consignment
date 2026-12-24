@@ -96,19 +96,16 @@ function renderDocument() {
     appendCell(documentElements.head, 'th', heading);
   });
 
-  // Keep each product together so its code/name appear only on the first SN.
+  // Keep each product together while every serial row remains self-contained.
   const sortedItems = documentData.items.slice().sort(function (left, right) {
     const leftKey = `${left.product_code}\u0000${left.product_name}\u0000${left.serial_num}`;
     const rightKey = `${right.product_code}\u0000${right.product_name}\u0000${right.serial_num}`;
     return leftKey.localeCompare(rightKey);
   });
-  let previousProductKey = '';
   sortedItems.forEach(function (item) {
     const row = document.createElement('tr');
-    const productKey = `${item.product_code}\u0000${item.product_name}`;
-    const showProduct = productKey !== previousProductKey;
-    appendCell(row, 'td', showProduct ? displayValue(item.product_code) : '');
-    appendCell(row, 'td', showProduct ? displayValue(item.product_name) : '');
+    appendCell(row, 'td', displayValue(item.product_code));
+    appendCell(row, 'td', displayValue(item.product_name));
     appendCell(row, 'td', displayValue(item.serial_num));
 
     if (isWarranty) {
@@ -121,7 +118,6 @@ function renderDocument() {
     }
 
     documentElements.body.append(row);
-    previousProductKey = productKey;
   });
 
   document.querySelectorAll('[data-document]').forEach(function (button) {

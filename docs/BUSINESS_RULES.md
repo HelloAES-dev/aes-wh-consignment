@@ -39,6 +39,27 @@ The backend is authoritative. The browser may collect input, but it must not dec
 13. The backend uses a short script lock and re-reads the inventory row before
     changing `READY_TO_SHIP` to `RECEIVED`.
 
+## Receiving confirmation paper
+
+1. One ABR corresponds to one delivery trip. Its active registered serials
+   define the expected quantity; `VOID` rows are excluded.
+2. The checker can open a read-only `ใบยืนยันการรับสินค้า` preview by entering
+   any serial from that ABR. A valid receiving account may see only its own
+   customer; an internal ADMIN with receiving permission may assist across
+   customers.
+3. The paper is printable only when every active tire on the ABR has a valid
+   `received_at` and status `RECEIVED` or `WITHDRAWN`. A later withdrawal does
+   not erase proof of its earlier receipt.
+4. If any tire is still unreceived, show the received/expected counts and
+   withhold the completed paper. Duplicate scans do not increase either count.
+5. The paper groups actual received tires by product code and name, showing
+   code, name, received quantity, and unit `เส้น` on each product row. Its date
+   is the latest recorded receiving date in Bangkok time.
+6. Signature spaces are `ผู้ส่งมอบสินค้า` and `ผู้ตรวจรับสินค้า`, each with
+   blank name, position, and date fields. Printing does not change any record.
+7. This prototype provides browser preview and print. Sending a signed copy
+   outside the app remains an operational step, not an automated integration.
+
 ## Customer withdrawal
 
 1. The customer signs in with Google.
@@ -99,8 +120,8 @@ The backend is authoritative. The browser may collect input, but it must not dec
    the signed-in customer's ID before returning document data.
 3. Both papers display the same `abr_num` and the current customer-master
    address. Printing does not update any Sheet row.
-4. Each serial is listed once. Product code and name appear on the first
-   serial row in each product group.
+4. Each serial is listed once. Product code and name repeat on every serial
+   row so each tire remains identifiable on its own.
 5. The warranty starts on the Bangkok withdrawal date and ends five calendar
    years later. A 29 February start ends on 1 March in a non-leap end year.
 

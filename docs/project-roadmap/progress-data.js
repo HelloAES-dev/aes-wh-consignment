@@ -22,6 +22,7 @@ window.projectProgress = Object.freeze({
     'receiving-scan': 'done',
     'receiving-transition': 'done',
     'receiving-log': 'done',
+    'receiving-confirmation-paper': 'in_progress',
     'withdrawal-auth': 'done',
     'withdrawal-submit': 'done',
     'withdrawal-photo': 'done',

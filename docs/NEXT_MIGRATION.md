@@ -220,6 +220,22 @@ Notification job remains retryable
 
 This separates business data durability from notification availability.
 
+## Document rules to preserve in Supabase
+
+- One `abr_num` represents one delivery trip. Keep each tire at Serial level.
+- Release the receiving confirmation only when every active tire registered
+  under that ABR has a successful receipt. A later withdrawal does not erase
+  its receipt history. A `VOID` registration is excluded from the trip.
+- The receiving confirmation shows the customer, ABR, receipt date, and actual
+  received quantities grouped by product code and name. It has signature space
+  for the handover person and receiving checker, including name, position, and
+  date. Printing does not change inventory.
+- Withdrawal and warranty documents show product code and name on every
+  Serial row so each row can be read independently.
+- The current prototype checks completeness against registered consignment
+  tires. Migration must reconcile the ABR's expected delivery quantity against
+  the warehouse source before a complete receipt can be trusted.
+
 ## Migration phases
 
 ### Phase 1 — Current deadline

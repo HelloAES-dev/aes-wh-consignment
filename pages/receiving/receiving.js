@@ -33,6 +33,7 @@ const RECEIVING_RESULTS = Object.freeze({
 });
 
 const MAX_HISTORY_ITEMS = 10;
+const LAST_RECEIVED_SERIAL_KEY = 'aes-vmi-last-received-serial';
 
 // Return an element by ID using a descriptive helper name.
 function getElementById(elementId) {
@@ -325,6 +326,10 @@ function finalizeScanResult(result) {
 
   if (status === 'RECEIVED') {
     scanCounts.accepted += 1;
+    window.sessionStorage.setItem(
+      LAST_RECEIVED_SERIAL_KEY,
+      historyEntry.serialNumber
+    );
   } else if (status === 'DUPLICATE') {
     scanCounts.duplicate += 1;
   } else {

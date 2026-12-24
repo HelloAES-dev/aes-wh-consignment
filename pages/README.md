@@ -7,6 +7,7 @@ one focused directory under `pages/`.
 ```text
 pages/
 ├── receiving/       Sugar-mill tire receiving
+├── receiving-documents/  Complete-ABR receiving confirmation paper
 ├── withdrawal/      Customer tire withdrawal
 ├── inventory/       Read-only customer stock by product and serial
 ├── returns/         Authenticated return placeholder; no inventory write
@@ -21,6 +22,8 @@ end-to-end test has passed. Customer inventory reads available stock without
 editing the Sheet, and the return page has no transaction action. The Admin ERP
 module contains the authenticated pending queue and approval interface.
 Account management currently remains embedded in the root application.
+The new receiving paper uses the same print family as the withdrawal papers
+and awaits a deployed A4 and mobile preview test.
 Do not place Apps Script backend files here.
 
 Each completed module follows this naming convention:
