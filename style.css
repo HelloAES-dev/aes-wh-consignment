@@ -242,9 +242,30 @@ h2 {
 }
 
 .authenticated-user {
-  max-width: 42%;
+  justify-self: end;
+  max-width: 320px;
+  padding: 8px 14px;
+  margin: 0;
   overflow-wrap: anywhere;
-  text-align: right;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: left;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+/* Give the account its own header column so it cannot squeeze the title. */
+body:not(.worker-page) .app-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: start;
+}
+
+body:not(.worker-page) .brand-identity,
+body:not(.worker-page) .brand-identity > div {
+  min-width: 0;
 }
 
 /* ---------- Shared cards and text ---------- */
@@ -803,11 +824,6 @@ button:focus-visible {
     display: block;
   }
 
-  .authenticated-user {
-    max-width: 100%;
-    text-align: left;
-  }
-
   .account-item {
     align-items: stretch;
     flex-direction: column;
@@ -824,5 +840,26 @@ button:focus-visible {
 
   .mode-card {
     min-height: 190px;
+  }
+}
+
+/* Place the signed-in account below the brand on phones and small tablets. */
+@media (max-width: 760px) {
+  body:not(.worker-page) .app-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  body:not(.worker-page) .authenticated-user {
+    justify-self: start;
+    width: fit-content;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  body:not(.worker-page) .authenticated-user {
+    justify-self: stretch;
+    width: 100%;
   }
 }

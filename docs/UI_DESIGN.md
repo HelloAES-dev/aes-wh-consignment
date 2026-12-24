@@ -172,6 +172,9 @@ heading, and large cards with distinct inline SVG icons for receiving,
 withdrawal, account management, and ERP confirmation. The icons are decorative;
 Thai text remains the accessible mode label. Cards reflow from four columns
 on wide screens to two and then one on narrow screens.
+The signed-in email has a dedicated account area in the header. On phones and
+small tablets it moves below the brand and title, where it can use the full
+available width without squeezing the page title or wrapping beside the logo.
 
 The receiving and withdrawal worker pages use the same Kanit typeface,
 light theme, cube brand mark, and compact header as the mode chooser.
