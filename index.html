@@ -49,25 +49,17 @@
 
     <!-- Authentication must succeed before application data is visible. -->
     <section id="authCard" class="card auth-card" aria-labelledby="signInTitle">
-      <!-- The welcome pane explains the task without exposing application data. -->
-      <div class="auth-intro">
-        <span class="auth-intro-icon" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M24 4 41 13v21L24 44 7 34V13L24 4Z"></path>
-            <path d="m7 13 17 10 17-10M24 23v21"></path>
-            <path d="m17 29 4 4 9-10"></path>
+      <div class="auth-content">
+        <span class="auth-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="10" width="14" height="11" rx="2"></rect>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+            <path d="m10 15 1.5 1.5L14.5 13"></path>
           </svg>
         </span>
-        <p class="auth-intro-label">พื้นที่ทำงานของคุณ</p>
-        <h2>จัดการสินค้า<br>ได้ในที่เดียว</h2>
-        <p>ตรวจรับสินค้า ดูสินค้าคงเหลือ และบันทึกการเบิกตามสิทธิ์ของบัญชี</p>
-      </div>
-
-      <div class="auth-content">
-        <p class="eyebrow">AES VMI SYSTEM</p>
         <h2 id="signInTitle">ลงชื่อเข้าใช้งาน</h2>
         <p class="hint">
-          ใช้บัญชี Google ที่ได้รับสิทธิ์เพื่อเข้าสู่ระบบ
+          ใช้บัญชี Google ที่ได้รับสิทธิ์
         </p>
         <div id="googleSignInButton" class="google-sign-in"></div>
         <p

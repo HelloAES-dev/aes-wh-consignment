@@ -15,8 +15,9 @@
 The first screen is a Google sign-in gate. The application must not show customer or admin data before authentication succeeds.
 
 The signed-out root page uses the AES light-blue visual system: a compact
-application header, a welcome pane, and a focused Google sign-in pane. These
-panes stack on mobile so the sign-in control stays easy to reach and read.
+application header and one modest centered Google sign-in card. A small lock
+icon marks the card; there is no large welcome illustration or second panel.
+The card and Google button fit the width of a phone.
 After authentication, the normal permission-based menu layout takes over.
 
 The current prototype renders the Google Identity Services button on the root

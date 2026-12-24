@@ -336,15 +336,15 @@ body:not(.worker-page) .brand-identity > div {
   font-size: 0.9rem;
 }
 
-/* The signed-out landing screen uses the same calm blue theme as the menu. */
+/* A restrained sign-in screen matches the approved centered-card preview. */
 .is-sign-in .app-shell {
   width: min(100%, 1060px);
 }
 
 .is-sign-in .app-header {
   align-items: center;
-  margin-bottom: clamp(28px, 7vh, 72px);
-  padding: 28px 20px;
+  margin-bottom: clamp(36px, 9vh, 88px);
+  padding: 26px 20px;
   background: transparent;
   border-bottom: 0;
   box-shadow: none;
@@ -355,8 +355,26 @@ body:not(.worker-page) .brand-identity > div {
   align-items: center;
 }
 
+.is-sign-in .brand-mark {
+  width: 40px;
+  height: 40px;
+  color: var(--accent-blue);
+  background: transparent;
+  border-radius: 0;
+}
+
+.is-sign-in .app-header .header-eyebrow {
+  margin-bottom: 1px;
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  letter-spacing: 0;
+}
+
 .is-sign-in .app-header h1 {
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 .is-sign-in #pageDescription {
@@ -364,87 +382,48 @@ body:not(.worker-page) .brand-identity > div {
 }
 
 .is-sign-in .auth-card {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   width: 100%;
-  max-width: 940px;
-  min-height: 420px;
-  padding: 8px;
-  overflow: hidden;
-  text-align: left;
-  border-radius: 24px;
-  box-shadow: 0 20px 50px rgba(29, 48, 77, 0.08);
-}
-
-.auth-intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  padding: clamp(28px, 5vw, 52px);
-  color: #ffffff;
-  background: linear-gradient(145deg, #1767d4, #0c4ca5);
-  border-radius: 18px;
-}
-
-.auth-intro-icon {
-  display: grid;
-  width: 64px;
-  height: 64px;
-  margin-bottom: 28px;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  border-radius: 18px;
-}
-
-.auth-intro-icon svg {
-  width: 38px;
-  height: 38px;
-}
-
-.auth-intro-label {
-  margin-bottom: 8px;
-  font-size: 0.86rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-}
-
-.auth-intro h2 {
-  margin-bottom: 12px;
-  font-size: clamp(1.65rem, 3vw, 2.35rem);
-  line-height: 1.24;
-}
-
-.auth-intro > p:last-child {
-  max-width: 28ch;
-  margin-bottom: 0;
-  color: rgba(255, 255, 255, 0.9);
-  line-height: 1.65;
+  max-width: 440px;
+  padding: 34px 24px 38px;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(29, 48, 77, 0.08);
 }
 
 .auth-content {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
+  align-items: center;
   min-width: 0;
-  padding: clamp(28px, 5vw, 58px);
+}
+
+.auth-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 18px;
+  color: #ffffff;
+  place-items: center;
+  background: var(--accent-blue);
+  border-radius: 50%;
+}
+
+.auth-icon svg {
+  width: 26px;
+  height: 26px;
 }
 
 .auth-content h2 {
-  margin-bottom: 8px;
-  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  margin-bottom: 5px;
+  font-size: 1.7rem;
   line-height: 1.3;
 }
 
 .auth-content .hint {
-  margin-bottom: 28px;
-  font-size: 1rem;
+  margin-bottom: 26px;
+  font-size: 0.98rem;
 }
 
 .auth-content .google-sign-in {
-  justify-content: flex-start;
   width: 100%;
   max-width: 100%;
 }
@@ -459,51 +438,14 @@ body:not(.worker-page) .brand-identity > div {
   display: none;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 600px) {
   .is-sign-in .app-header {
-    margin-bottom: 14px;
+    margin-bottom: 32px;
     padding: 22px 16px;
   }
 
   .is-sign-in .auth-card {
-    grid-template-columns: minmax(0, 1fr);
-    min-height: 0;
-    border-radius: 20px;
-  }
-
-  .auth-intro {
-    min-height: 190px;
-    padding: 24px;
-  }
-
-  .auth-intro-icon {
-    width: 48px;
-    height: 48px;
-    margin-bottom: 12px;
-    border-radius: 13px;
-  }
-
-  .auth-intro-icon svg {
-    width: 28px;
-    height: 28px;
-  }
-
-  .auth-intro h2 {
-    margin-bottom: 4px;
-    font-size: 1.55rem;
-  }
-
-  .auth-intro h2 br {
-    display: none;
-  }
-
-  .auth-intro > p:last-child {
-    max-width: none;
-    font-size: 0.9rem;
-  }
-
-  .auth-content {
-    padding: 28px 22px 30px;
+    padding: 28px 18px 32px;
   }
 }
 
