@@ -49,9 +49,6 @@
         <span id="pageAccountEmail" class="vmi-account-email"></span>
       </div>
     </header>
-    <nav class="vmi-page-navigation" aria-label="กลับเมนูหลัก">
-      <a href="../../">← กลับเมนูหลัก</a>
-    </nav>
 
     <!-- Keep all operational controls hidden until backend authorization. -->
     <section id="accessCard" class="card access-card">
@@ -68,10 +65,10 @@
     <section id="withdrawalApplication" class="hidden">
       <!-- Keep customer destinations visible without crowding the scanner. -->
       <nav class="customer-navigation" aria-label="เมนูลูกค้า">
-        <a href="../../">เมนูหลัก</a>
-        <a href="../inventory/">สินค้าคงเหลือ</a>
-        <a href="../withdrawal/" aria-current="page">เบิกสินค้า</a>
-        <a href="../returns/">คืนสินค้า</a>
+        <a href="../../" data-nav-icon="home"><span>เมนูหลัก</span></a>
+        <a href="../inventory/" data-nav-icon="inventory"><span>สินค้าคงเหลือ</span></a>
+        <a href="../withdrawal/" data-nav-icon="withdrawal" aria-current="page"><span>เบิกสินค้า</span></a>
+        <a href="../returns/" data-nav-icon="return"><span>คืนสินค้า</span></a>
       </nav>
 
       <section class="session-bar">
@@ -193,17 +190,48 @@
         ></p>
       </section>
 
-      <section id="successCard" class="card success-card hidden" role="status">
-        <p class="eyebrow">บันทึกสำเร็จ</p>
-        <h2>ส่งรายการเบิกสินค้าแล้ว</h2>
-        <p id="successMessage"></p>
-        <div id="productSummary" class="product-summary"></div>
-        <a id="printDocumentsLink" class="print-documents-link hidden" href="#">
-          พิมพ์เอกสารยืนยันการเบิกสินค้าและเอกสารการรับประกัน
-        </a>
-        <button id="nextBatchButton" class="submit-batch-button" type="button">
-          เริ่มรายการใหม่
-        </button>
+      <section id="successCard" class="card success-card hidden" aria-labelledby="successTitle">
+        <div class="success-heading">
+          <span class="success-check" aria-hidden="true">✓</span>
+          <p class="eyebrow">บันทึกรายการแล้ว</p>
+          <h2 id="successTitle" tabindex="-1">บันทึกการเบิกสินค้าสำเร็จ</h2>
+          <p id="successMessage" role="status"></p>
+        </div>
+
+        <div class="success-customer">
+          <span>ลูกค้า</span>
+          <strong id="successCustomer">—</strong>
+        </div>
+
+        <div class="success-products">
+          <h3>รายการสินค้า</h3>
+          <div id="productSummary" class="product-summary"></div>
+          <div class="success-total">
+            <span>รวม</span>
+            <strong id="successTotal">—</strong>
+          </div>
+        </div>
+
+        <p class="success-timestamp">วันที่บันทึก: <time id="successSubmittedAt">—</time></p>
+
+        <div class="success-actions">
+          <a id="printDocumentsLink" class="print-documents-link hidden" href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9V3h12v6"></path>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <path d="M6 15h12v6H6z"></path>
+              <path d="M18 12h.01"></path>
+            </svg>
+            <span>พิมพ์เอกสารยืนยัน</span>
+          </a>
+          <button id="nextBatchButton" class="submit-batch-button" type="button">
+            <span>เริ่มรายการใหม่</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </button>
+        </div>
       </section>
     </section>
   </main>
@@ -211,6 +239,7 @@
   <script src="../../assets/app-config.js"></script>
   <script src="../../assets/auth-session.js"></script>
   <script src="../../assets/subpage-header.js"></script>
+  <script src="../../assets/customer-navigation.js"></script>
   <script src="withdrawal.js"></script>
 </body>
 

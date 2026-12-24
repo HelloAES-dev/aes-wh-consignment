@@ -45,9 +45,6 @@
         <span id="pageAccountEmail" class="vmi-account-email"></span>
       </div>
     </header>
-    <nav class="vmi-page-navigation" aria-label="กลับเมนูหลัก">
-      <a href="../../">← กลับเมนูหลัก</a>
-    </nav>
 
     <!-- No customer data appears until the backend confirms the session. -->
     <section id="accessCard" class="card access-card">
@@ -61,10 +58,10 @@
 
     <section id="inventoryApplication" class="hidden">
       <nav class="customer-navigation" aria-label="เมนูลูกค้า">
-        <a href="../../">เมนูหลัก</a>
-        <a href="../inventory/" aria-current="page">สินค้าคงเหลือ</a>
-        <a href="../withdrawal/">เบิกสินค้า</a>
-        <a href="../returns/">คืนสินค้า</a>
+        <a href="../../" data-nav-icon="home"><span>เมนูหลัก</span></a>
+        <a href="../inventory/" data-nav-icon="inventory" aria-current="page"><span>สินค้าคงเหลือ</span></a>
+        <a href="../withdrawal/" data-nav-icon="withdrawal"><span>เบิกสินค้า</span></a>
+        <a href="../returns/" data-nav-icon="return"><span>คืนสินค้า</span></a>
       </nav>
 
       <section class="inventory-intro">
@@ -108,6 +105,7 @@
   <script src="../../assets/app-config.js"></script>
   <script src="../../assets/auth-session.js"></script>
   <script src="../../assets/subpage-header.js"></script>
+  <script src="../../assets/customer-navigation.js"></script>
   <script src="inventory.js"></script>
 </body>
 

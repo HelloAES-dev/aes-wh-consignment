@@ -32,8 +32,12 @@ const userInterface = {
   submissionRetryMessage: getElementById('submissionRetryMessage'),
   submissionRetryButton: getElementById('submissionRetryButton'),
   successCard: getElementById('successCard'),
+  successTitle: getElementById('successTitle'),
   successMessage: getElementById('successMessage'),
+  successCustomer: getElementById('successCustomer'),
   productSummary: getElementById('productSummary'),
+  successTotal: getElementById('successTotal'),
+  successSubmittedAt: getElementById('successSubmittedAt'),
   printDocumentsLink: getElementById('printDocumentsLink'),
   nextBatchButton: getElementById('nextBatchButton')
 };
@@ -670,26 +674,39 @@ async function submitPendingBatch() {
 
 function showSubmissionSuccess(result) {
   const batch = result.batch || {};
+
   if (batch.withdrawal_batch_id) {
     userInterface.printDocumentsLink.href =
       `../withdrawal-documents/?batch=${encodeURIComponent(batch.withdrawal_batch_id)}`;
     userInterface.printDocumentsLink.classList.remove('hidden');
   }
   userInterface.successMessage.textContent =
-    `บันทึก ${batch.item_count || draftItems.size} เส้นแล้ว ` +
-    'สามารถนำสินค้าไปใช้งานได้';
+    'สามารถนำสินค้าไปใช้งานได้ทันที';
+  userInterface.successCustomer.textContent = [
+    batch.customer_id,
+    batch.customer_name_snapshot
+  ].filter(Boolean).join(' · ') || '—';
+  userInterface.successTotal.textContent =
+    `${batch.item_count ?? draftItems.size} เส้น`;
+  setSubmissionTime(batch.submitted_at);
   userInterface.productSummary.replaceChildren();
 
   (batch.products || []).forEach((product) => {
     const row = document.createElement('div');
-    const name = document.createElement('span');
+    const productDetails = document.createElement('span');
+    const productCode = document.createElement('strong');
+    const productName = document.createElement('span');
     const quantity = document.createElement('strong');
 
     row.className = 'product-summary-row';
-    name.textContent = `${product.product_code || '—'} · ` +
-      `${product.product_name_snapshot || 'ไม่ระบุชื่อสินค้า'}`;
+    productDetails.className = 'product-summary-details';
+    productCode.textContent = product.product_code || 'ไม่ระบุรหัสสินค้า';
+    productName.textContent = product.product_name_snapshot ||
+      'ไม่ระบุชื่อสินค้า';
+    quantity.className = 'product-summary-quantity';
     quantity.textContent = `${product.quantity} เส้น`;
-    row.append(name, quantity);
+    productDetails.append(productCode, productName);
+    row.append(productDetails, quantity);
     userInterface.productSummary.append(row);
   });
 
@@ -697,7 +714,37 @@ function showSubmissionSuccess(result) {
   userInterface.submissionRetryPanel.classList.add('hidden');
   userInterface.successCard.classList.remove('hidden');
   userInterface.successCard.scrollIntoView({ behavior: 'smooth' });
+  userInterface.successTitle.focus({ preventScroll: true });
   userInterface.submitBatchButton.disabled = true;
+}
+
+// Show the saved submission time in the warehouse's Bangkok time zone.
+function setSubmissionTime(submittedAt) {
+  const savedDate = new Date(submittedAt);
+
+  if (!submittedAt || Number.isNaN(savedDate.getTime())) {
+    userInterface.successSubmittedAt.textContent = '—';
+    userInterface.successSubmittedAt.removeAttribute('datetime');
+    return;
+  }
+
+  const dateParts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Bangkok',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  }).formatToParts(savedDate);
+  const values = Object.fromEntries(
+    dateParts.map(({ type, value }) => [type, value])
+  );
+
+  userInterface.successSubmittedAt.textContent =
+    `${values.day}/${values.month}/${values.year} ` +
+    `${values.hour}:${values.minute}`;
+  userInterface.successSubmittedAt.dateTime = savedDate.toISOString();
 }
 
 function setScannerBusy(isBusy) {

@@ -81,6 +81,8 @@ completed before production deployment.
 | WDR-018 | User clicks `ลบรูป` on one draft item | Only that photo reference is cleared; the tire remains in the batch | NOT_RUN |
 | WDR-019 | User clicks `นำรายการนี้ออก` | Only that tire is removed from the unsent batch | NOT_RUN |
 | WDR-020 | User clicks `ยกเลิกรอบเบิก` | The complete unsent draft batch is cleared | NOT_RUN |
+| WDR-021 | A multi-product batch submits successfully | Completion card shows saved customer, grouped products, quantities, total, and Bangkok submission time | NOT_RUN |
+| WDR-022 | A submitted batch response is retried | Completion card uses the saved batch summary and time without duplicating quantities | NOT_RUN |
 
 The first complete withdrawal test was manually verified on 2026-11-23 using
 the deployed mobile page and the Google Sheets backend. Test serial `TN03500014`
@@ -104,6 +106,8 @@ blank as expected. Retry, multi-item, rejection, and Chat tests remain open.
 | NAV-001 | Customer moves between home, stock, and withdrawal on phone | Navigation remains readable and the active page is identified | NOT_RUN |
 | NAV-002 | Customer opens Return | Informational page appears with no scan, submit, or inventory write | NOT_RUN |
 | NAV-003 | Customer taps navigation with an unsent withdrawal batch | Confirmation appears; Cancel keeps the draft and page | NOT_RUN |
+| NAV-004 | Customer opens each page on a narrow phone | Four icon tabs fit, labels remain readable, and current tab is identified | NOT_RUN |
+| NAV-005 | Customer opens stock or withdrawal directly | Home tab returns to the menu; device Back follows browser history | NOT_RUN |
 
 The owner reported a successful full withdrawal, Admin-link, and document-print
 walkthrough. The new inventory and navigation cases require deployed testing

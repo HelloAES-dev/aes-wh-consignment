@@ -800,18 +800,27 @@ button:focus-visible {
 }
 
 .customer-navigation a {
-  display: grid;
-  min-height: 48px;
-  padding: 9px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 58px;
+  padding: 7px 4px;
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 500;
   text-align: center;
   text-decoration: none;
-  place-items: center;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 10px;
+}
+
+.customer-navigation-icon {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
 }
 
 .customer-navigation a[aria-current="page"] {
@@ -847,9 +856,9 @@ button:focus-visible {
   }
 
   .customer-navigation a {
-    min-height: 52px;
-    font-size: 0.875rem;
-    line-height: 1.25;
+    min-height: 58px;
+    font-size: 0.76rem;
+    line-height: 1.2;
     border-color: transparent;
   }
 }

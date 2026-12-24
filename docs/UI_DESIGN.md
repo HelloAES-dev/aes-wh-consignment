@@ -38,6 +38,11 @@ Google sign-in
 
 After a successful confirmation, the tire is immediately treated as
 `WITHDRAWN`. The customer does not wait for the Admin ERP-confirmation step.
+The completion card shows a green confirmation mark, the saved customer code
+and name, product-level quantities, the total tire count, and the backend's
+submission timestamp in Bangkok time. It offers document printing and a new
+withdrawal. The summary uses the committed batch response, including retries,
+instead of rebuilding quantities from the browser draft.
 
 Customer input is limited to:
 
@@ -75,9 +80,13 @@ draft actions; the backend keeps uploaded files auditable in the Shared Drive.
 
 Customer navigation links the home screen, stock view, withdrawal, and a
 return placeholder. On phones it stays at the bottom with large touch targets;
-on wider screens it appears as a compact row above the workflow. The scanner
-remains the primary withdrawal action. A navigation link asks for confirmation
-before discarding an unsent scanned batch.
+each destination has a recognizable icon and the current page is highlighted.
+On wider screens it appears as a compact row above the workflow. These customer
+pages use the Home tab instead of a separate back-to-menu link. The device's
+Back control continues to follow browser history, while the Home tab also works
+when a page was opened directly. The scanner remains the primary withdrawal
+action. A navigation link asks for confirmation before discarding an unsent
+scanned batch.
 
 ## Customer stock screen
 
@@ -222,12 +231,13 @@ The receiving and withdrawal worker pages use the same Kanit typeface,
 light theme, cube brand mark, and compact header as the mode chooser.
 Every work page and document preview uses the same rounded AES brand bar with
 the thin gray logo divider. The account badge appears only after that page's
-backend access check succeeds. A back link sits below the bar so it does not
-crowd the brand on phones. Document preview headers and back links are hidden
-when printing; only the A4 paper is printed.
+backend access check succeeds. Receiving, Admin, and document pages retain a
+back link below the bar; customer pages use their shared navigation instead.
+Document preview headers and back links are hidden when printing; only the A4
+paper is printed.
 Their scanner cards have a large decorative icon and a distinct accent color:
 green for receiving and blue for withdrawal. The scanner input remains the
-primary action, with the back-to-menu link visible in the header. Internal
+primary action. Internal
 account management and ERP confirmation screens retain their existing layout.
 
 ## Page organization

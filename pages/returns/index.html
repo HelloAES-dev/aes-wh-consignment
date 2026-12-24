@@ -45,9 +45,6 @@
         <span id="pageAccountEmail" class="vmi-account-email"></span>
       </div>
     </header>
-    <nav class="vmi-page-navigation" aria-label="กลับเมนูหลัก">
-      <a href="../../">← กลับเมนูหลัก</a>
-    </nav>
 
     <section id="accessCard" class="card access-card">
       <p class="eyebrow">กำลังตรวจสอบสิทธิ์</p>
@@ -61,10 +58,10 @@
     <!-- This page has no scanner, submit button, or inventory write. -->
     <section id="returnApplication" class="hidden">
       <nav class="customer-navigation" aria-label="เมนูลูกค้า">
-        <a href="../../">เมนูหลัก</a>
-        <a href="../inventory/">สินค้าคงเหลือ</a>
-        <a href="../withdrawal/">เบิกสินค้า</a>
-        <a href="../returns/" aria-current="page">คืนสินค้า</a>
+        <a href="../../" data-nav-icon="home"><span>เมนูหลัก</span></a>
+        <a href="../inventory/" data-nav-icon="inventory"><span>สินค้าคงเหลือ</span></a>
+        <a href="../withdrawal/" data-nav-icon="withdrawal"><span>เบิกสินค้า</span></a>
+        <a href="../returns/" data-nav-icon="return" aria-current="page"><span>คืนสินค้า</span></a>
       </nav>
 
       <section class="card return-placeholder" aria-labelledby="returnTitle">
@@ -83,6 +80,7 @@
   <script src="../../assets/app-config.js"></script>
   <script src="../../assets/auth-session.js"></script>
   <script src="../../assets/subpage-header.js"></script>
+  <script src="../../assets/customer-navigation.js"></script>
   <script src="returns.js"></script>
 </body>
 

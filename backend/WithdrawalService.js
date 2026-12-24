@@ -542,6 +542,7 @@ function createWithdrawalResponse(records, idempotent) {
       withdrawal_batch_id: firstRecord.withdrawal_batch_id,
       customer_id: firstRecord.customer_id,
       customer_name_snapshot: firstRecord.customer_name_snapshot,
+      submitted_at: firstRecord.submitted_at,
       request_status: firstRecord.request_status,
       chat_notification_status: firstRecord.chat_notification_status,
       item_count: records.length,
