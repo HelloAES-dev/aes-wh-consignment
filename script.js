@@ -5,41 +5,51 @@ const APPLICATION_MODES = Object.freeze({
     icon: 'receive',
     eyebrow: 'ตรวจรับสินค้า',
     title: 'รับเข้าสินค้าฝากขาย',
-    description: 'สแกน Serial ของยางที่มาถึงคลังลูกค้า',
     placeholder: 'โมดูลตรวจรับสินค้าจะพัฒนาในขั้นตอนถัดไป'
   }),
   withdrawal: Object.freeze({
     icon: 'withdraw',
     eyebrow: 'เบิกสินค้า',
     title: 'ขอเบิกสินค้าฝากขาย',
-    description: 'สแกน Serial และส่งรูปถ่ายเพื่อขอเบิกสินค้า',
     placeholder: 'โมดูลเบิกสินค้าจะพัฒนาในขั้นตอนถัดไป'
   }),
   inventory: Object.freeze({
     icon: 'inventory',
     eyebrow: 'ข้อมูลสินค้าของคุณ',
-    title: 'สินค้าคงเหลือ',
-    description: 'ดูจำนวนยางที่พร้อมใช้และหมายเลข Serial'
+    title: 'สินค้าคงเหลือ'
   }),
   returns: Object.freeze({
     icon: 'return',
     eyebrow: 'เตรียมเปิดใช้งาน',
-    title: 'คืนสินค้าเข้าคลัง',
-    description: 'พื้นที่สำหรับการคืนยางหลังเบิกสินค้า'
+    title: 'คืนสินค้าเข้าคลัง'
   }),
   adminAccounts: Object.freeze({
     icon: 'users',
     eyebrow: 'ผู้ดูแลระบบ',
-    title: 'จัดการบัญชีผู้ใช้งาน',
-    description: 'เพิ่มบัญชี กำหนดสิทธิ์ และเปิดหรือปิดการใช้งาน'
+    title: 'จัดการบัญชีผู้ใช้งาน'
   }),
   adminErp: Object.freeze({
     icon: 'document',
     eyebrow: 'ผู้ดูแลระบบ',
-    title: 'ตรวจสอบรายการเปิดออเดอร์ ERP',
-    description: 'ตรวจสอบรายการเบิกและยืนยันเมื่อเปิดออเดอร์เรียบร้อย'
+    title: 'ตรวจสอบรายการเปิดออเดอร์ ERP'
   })
 });
+
+// Home groups stay separate even when an account has both worker and Admin rights.
+const MODE_GROUPS = Object.freeze([
+  Object.freeze({
+    key: 'operations',
+    title: 'หน้างาน',
+    icon: 'inventory',
+    modes: Object.freeze(['receiving', 'withdrawal', 'inventory', 'returns'])
+  }),
+  Object.freeze({
+    key: 'management',
+    title: 'จัดการระบบ',
+    icon: 'users',
+    modes: Object.freeze(['adminAccounts', 'adminErp'])
+  })
+]);
 
 // Return an element by ID using a descriptive helper name.
 function getElementById(elementId) {
@@ -52,6 +62,7 @@ const userInterface = {
   googleSignInButton: getElementById('googleSignInButton'),
   authenticationStatus: getElementById('authStatus'),
   authenticatedUser: getElementById('authenticatedUser'),
+  authenticatedUserEmail: getElementById('authenticatedUserEmail'),
   pageDescription: getElementById('pageDescription'),
   homeCard: getElementById('homeCard'),
   modeGrid: getElementById('modeGrid'),
@@ -198,7 +209,12 @@ function showAuthenticatedApplication(user) {
   window.authenticationSession.save(currentIdToken, currentUser);
   userInterface.authenticationCard.classList.add('hidden');
   document.body.classList.remove('is-sign-in');
-  userInterface.authenticatedUser.textContent = currentUser.email;
+  userInterface.authenticatedUserEmail.textContent = currentUser.email;
+  userInterface.authenticatedUser.setAttribute(
+    'aria-label',
+    `บัญชี ${currentUser.email}`
+  );
+  userInterface.authenticatedUser.title = currentUser.email;
   userInterface.authenticatedUser.classList.remove('hidden');
   userInterface.pageDescription.textContent = getPermissionSummary(
     currentUser.permissions
@@ -213,31 +229,50 @@ function renderModeCards() {
   const allowedModes = getAllowedModes(currentUser.permissions);
   userInterface.modeGrid.replaceChildren();
 
-  allowedModes.forEach((modeKey) => {
-    const mode = APPLICATION_MODES[modeKey];
-    const button = document.createElement('button');
-    const eyebrow = document.createElement('span');
-    const icon = createModeIcon(mode.icon);
-    const title = document.createElement('strong');
-    const description = document.createElement('span');
-    const arrow = document.createElement('span');
+  MODE_GROUPS.forEach((group) => {
+    const visibleModes = group.modes.filter((modeKey) =>
+      allowedModes.includes(modeKey)
+    );
 
-    button.type = 'button';
-    button.className = `mode-card mode-card--${modeKey}`;
-    button.dataset.mode = modeKey;
+    if (visibleModes.length === 0) {
+      return;
+    }
 
-    eyebrow.className = 'mode-eyebrow';
-    eyebrow.textContent = mode.eyebrow;
-    title.textContent = mode.title;
-    description.className = 'mode-description';
-    description.textContent = mode.description;
-    arrow.className = 'mode-arrow';
-    arrow.textContent = '→';
-    arrow.setAttribute('aria-hidden', 'true');
+    const section = document.createElement('section');
+    const heading = document.createElement('h3');
+    const headingIcon = createModeIcon(group.icon);
+    const cardGrid = document.createElement('div');
 
-    button.append(icon, eyebrow, title, description, arrow);
-    button.addEventListener('click', () => openMode(modeKey));
-    userInterface.modeGrid.append(button);
+    section.className = `mode-group mode-group--${group.key}`;
+    section.setAttribute('aria-labelledby', `modeGroupTitle-${group.key}`);
+    heading.id = `modeGroupTitle-${group.key}`;
+    heading.className = 'mode-group-heading';
+    headingIcon.classList.add('mode-group-icon');
+    heading.append(headingIcon, document.createTextNode(group.title));
+    cardGrid.className = 'mode-group-grid';
+
+    visibleModes.forEach((modeKey) => {
+      const mode = APPLICATION_MODES[modeKey];
+      const button = document.createElement('button');
+      const icon = createModeIcon(mode.icon);
+      const title = document.createElement('strong');
+      const arrow = document.createElement('span');
+
+      button.type = 'button';
+      button.className = `mode-card mode-card--${modeKey}`;
+      button.dataset.mode = modeKey;
+      title.textContent = mode.title;
+      arrow.className = 'mode-arrow';
+      arrow.textContent = '›';
+      arrow.setAttribute('aria-hidden', 'true');
+
+      button.append(icon, title, arrow);
+      button.addEventListener('click', () => openMode(modeKey));
+      cardGrid.append(button);
+    });
+
+    section.append(heading, cardGrid);
+    userInterface.modeGrid.append(section);
   });
 
   if (allowedModes.length === 0) {

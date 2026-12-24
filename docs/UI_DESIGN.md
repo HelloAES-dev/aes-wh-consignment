@@ -205,17 +205,18 @@ can_withdraw = TRUE
     -> Withdrawal
 ```
 
-Use large mode cards before introducing a sidebar. Add a sidebar only when the
-number of authorized screens makes persistent navigation useful.
+The home screen has one heading, `งานของคุณ`, and no sidebar. A thin gray rule
+separates the cube mark from `AES VMI SYSTEM` in the compact app bar. Its mode
+groups are `หน้างาน` (receiving, withdrawal, inventory, returns) and
+`จัดการระบบ` (account management, ERP confirmation). A group is omitted when
+the signed-in user has no allowed mode in it. Backend permissions remain the
+source of truth for access.
 
-The current mode chooser uses a clean light background, centered choice
-heading, and large cards with distinct inline SVG icons for receiving,
-withdrawal, account management, and ERP confirmation. The icons are decorative;
-Thai text remains the accessible mode label. Cards reflow from four columns
-on wide screens to two and then one on narrow screens.
-The signed-in email has a dedicated account area in the header. On phones and
-small tablets it moves below the brand and title, where it can use the full
-available width without squeezing the page title or wrapping beside the logo.
+Mode choices are compact horizontal buttons with a decorative SVG icon, Thai
+label, and chevron. They form two columns on wide screens and one column on
+phones. The signed-in email appears in the app bar on desktop; the mobile bar
+shows an account icon with an accessible account label so the address cannot
+wrap into the brand. There is no dropdown behavior on that icon.
 
 The receiving and withdrawal worker pages use the same Kanit typeface,
 light theme, cube brand mark, and compact header as the mode chooser.
