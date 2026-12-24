@@ -215,7 +215,7 @@ can_withdraw = TRUE
 ```
 
 The home screen has one heading, `เลือกส่วนงานของคุณ`, and no sidebar. A thin gray rule
-separates the cube mark from `AES VMI SYSTEM` in the compact app bar. Its mode
+separates the blue tire-stack mark from `AES VMI SYSTEM` in the compact app bar. Its mode
 groups are `หน้างาน` (receiving, withdrawal, inventory, returns) and
 `จัดการระบบ` (account management, ERP confirmation). A group is omitted when
 the signed-in user has no allowed mode in it. Backend permissions remain the
@@ -229,7 +229,7 @@ wrap into the brand. There is no dropdown behavior on that icon.
 The two worker mode labels are `รับเข้าสินค้า` and `เบิกใช้สินค้า`.
 
 The receiving and withdrawal worker pages use the same Kanit typeface,
-light theme, cube brand mark, and compact header as the mode chooser.
+light theme, tire-stack brand mark, and compact header as the mode chooser.
 Every work page and document preview uses the same rounded AES brand bar with
 the thin gray logo divider. The account badge appears only after that page's
 backend access check succeeds. Receiving, Admin, and document pages retain a

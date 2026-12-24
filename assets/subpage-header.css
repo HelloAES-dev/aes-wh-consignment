@@ -29,12 +29,13 @@
   place-items: center;
 }
 
-.vmi-header-mark svg {
-  width: 26px;
-  height: 26px;
+.vmi-header-mark img {
+  display: block;
+  width: 32px;
+  height: 32px;
 }
 
-/* The divider belongs between the cube and the app name on every page. */
+/* The divider belongs between the tire mark and the app name on every page. */
 .vmi-header-title {
   min-width: 0;
   padding-left: 12px;
