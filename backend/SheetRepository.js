@@ -130,7 +130,11 @@ function getWithdrawalLogStructure(spreadsheet) {
       'chat_notified_at',
       'chat_message_name',
       'admin_notes',
-      'updated_at'
+      'updated_at',
+      'pr_document_code',
+      'pr_drive_file_id',
+      'pr_drive_url',
+      'pr_uploaded_at'
     ]
   );
 }
@@ -389,7 +393,11 @@ function createWithdrawalRecordFromRow(row, columns, rowNumber) {
       row[columns.chat_message_name] || ''
     ).trim(),
     admin_notes: String(row[columns.admin_notes] || '').trim(),
-    updated_at: row[columns.updated_at] || ''
+    updated_at: row[columns.updated_at] || '',
+    pr_document_code: String(row[columns.pr_document_code] || '').trim(),
+    pr_drive_file_id: String(row[columns.pr_drive_file_id] || '').trim(),
+    pr_drive_url: String(row[columns.pr_drive_url] || '').trim(),
+    pr_uploaded_at: row[columns.pr_uploaded_at] || ''
   };
 }
 

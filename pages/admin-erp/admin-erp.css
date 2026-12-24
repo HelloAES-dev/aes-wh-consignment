@@ -283,6 +283,24 @@
   border-color: #b8d2f5;
 }
 
+.batch-pr-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  margin-top: 10px;
+  background: #f7f3ff;
+  border: 1px solid #ded0f4;
+  border-radius: 7px;
+}
+
+.batch-pr-details a {
+  color: var(--accent-blue);
+  font-weight: 500;
+}
+
 /* ---------- Serial and photo details ---------- */
 
 .batch-details {

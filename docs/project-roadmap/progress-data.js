@@ -30,7 +30,8 @@ window.projectProgress = Object.freeze({
     'customer-navigation': 'in_progress',
     'customer-inventory': 'in_progress',
     'customer-return-shell': 'in_progress',
-    'customer-pr-decision': 'planned',
+    'customer-pr-decision': 'done',
+    'customer-pr-implementation': 'in_progress',
 
     'admin-bootstrap': 'done',
     'admin-accounts': 'in_progress',

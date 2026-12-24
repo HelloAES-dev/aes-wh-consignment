@@ -1,4 +1,5 @@
 const TIRE_SERIAL_PATTERN = /^[A-Z0-9]{10}$/;
+const DRIVE_FILE_ID_PATTERN = /^[A-Za-z0-9_-]{10,200}$/;
 const MAX_PHOTO_DIMENSION = 1600;
 const JPEG_QUALITY = 0.8;
 
@@ -18,6 +19,16 @@ const userInterface = {
   customerIdentifier: getElementById('customerIdentifier'),
   batchIdentifier: getElementById('batchIdentifier'),
   newBatchButton: getElementById('newBatchButton'),
+  prCard: getElementById('prCard'),
+  prDocumentCode: getElementById('prDocumentCode'),
+  prCodeStatus: getElementById('prCodeStatus'),
+  prPhotoInput: getElementById('prPhotoInput'),
+  prPhotoButton: getElementById('prPhotoButton'),
+  prRetryButton: getElementById('prRetryButton'),
+  prRemoveButton: getElementById('prRemoveButton'),
+  prPreview: getElementById('prPreview'),
+  prStatus: getElementById('prStatus'),
+  prContinueButton: getElementById('prContinueButton'),
   scannerForm: getElementById('scannerForm'),
   serialInput: getElementById('serialInput'),
   scanButton: getElementById('scanButton'),
@@ -49,6 +60,18 @@ let selectedPhotoSerial = '';
 let draftItems = new Map();
 let pendingSubmission = null;
 let isSubmitting = false;
+let prAttachment = createEmptyPrAttachment();
+
+function createEmptyPrAttachment() {
+  return {
+    uploadId: '',
+    fileId: '',
+    previewUrl: '',
+    base64: '',
+    status: 'none',
+    message: 'ยังไม่ได้แนบใบ PR'
+  };
+}
 
 function createRequestIdentifier(prefix) {
   const randomValue = window.crypto && window.crypto.randomUUID
@@ -110,11 +133,15 @@ function showAccessFailure(title, message) {
 
 function startWithdrawalBatch() {
   releasePhotoPreviewUrls();
+  releasePrPreviewUrl();
   withdrawalBatchId = createRequestIdentifier('W-BATCH');
   selectedPhotoSerial = '';
   draftItems = new Map();
   pendingSubmission = null;
   isSubmitting = false;
+  prAttachment = createEmptyPrAttachment();
+  userInterface.prDocumentCode.value = '';
+  userInterface.prPhotoInput.value = '';
 
   userInterface.authenticatedEmail.textContent = currentUser.email;
   userInterface.customerIdentifier.textContent = currentUser.customer_id;
@@ -128,9 +155,10 @@ function startWithdrawalBatch() {
   userInterface.submissionRetryPanel.classList.add('hidden');
   setOperationStatus(userInterface.scanStatus, '');
   setOperationStatus(userInterface.submissionStatus, '');
+  setOperationStatus(userInterface.prCodeStatus, '');
+  renderPrAttachment();
   renderDraftItems();
   setWorkflowBusy(false);
-  focusScannerInput();
 }
 
 function getShortIdentifier(identifier) {
@@ -187,7 +215,8 @@ async function sendBackendRequest(action, requestData = {}) {
     const retryableCodes = [
       'LOCK_TIMEOUT',
       'SERVER_ERROR',
-      'PHOTO_UPLOAD_FAILED'
+      'PHOTO_UPLOAD_FAILED',
+      'PR_UPLOAD_FAILED'
     ];
 
     throw createRequestError(
@@ -210,7 +239,7 @@ function createRequestError(code, message, retryable) {
 async function handleScannerSubmit(event) {
   event.preventDefault();
 
-  if (isSubmitting) {
+  if (isSubmitting || pendingSubmission) {
     return;
   }
 
@@ -282,7 +311,7 @@ async function handleScannerSubmit(event) {
 function openPhotoPicker(serialNumber) {
   const item = draftItems.get(serialNumber);
 
-  if (!item || isSubmitting || item.photoStatus === 'uploading') {
+  if (!item || isSubmitting || pendingSubmission || item.photoStatus === 'uploading') {
     return;
   }
 
@@ -412,6 +441,184 @@ function convertBlobToBase64(blob) {
   });
 }
 
+// The PR is optional and belongs to the batch; it never replaces a tire photo.
+function openPrPhotoPicker() {
+  if (
+    isSubmitting || pendingSubmission ||
+    ['processing', 'uploading'].includes(prAttachment.status)
+  ) {
+    return;
+  }
+
+  userInterface.prPhotoInput.value = '';
+  userInterface.prPhotoInput.click();
+}
+
+async function handlePrPhotoSelection() {
+  const selectedFile = userInterface.prPhotoInput.files[0];
+
+  if (!selectedFile || isSubmitting || pendingSubmission) {
+    return;
+  }
+
+  releasePrPreviewUrl();
+  prAttachment = createEmptyPrAttachment();
+  prAttachment.status = 'processing';
+  prAttachment.message = 'กำลังเตรียมรูปใบ PR...';
+  const selectedAttachment = prAttachment;
+  renderPrAttachment();
+  updateSubmitAvailability();
+
+  try {
+    const compressedPhoto = await compressImageToJpeg(selectedFile);
+
+    if (prAttachment !== selectedAttachment) {
+      return;
+    }
+
+    selectedAttachment.previewUrl = URL.createObjectURL(compressedPhoto);
+    selectedAttachment.base64 = await convertBlobToBase64(compressedPhoto);
+    selectedAttachment.uploadId = createRequestIdentifier('PR-UPLOAD');
+    await uploadPrImage(selectedAttachment);
+  } catch (error) {
+    console.error('PR image preparation failed:', error);
+
+    if (prAttachment === selectedAttachment) {
+      selectedAttachment.status = 'error';
+      selectedAttachment.message = error.message || 'ไม่สามารถเตรียมรูปใบ PR ได้';
+      renderPrAttachment();
+      updateSubmitAvailability();
+    }
+  }
+}
+
+async function uploadPrImage(attachment = prAttachment) {
+  if (
+    attachment !== prAttachment ||
+    !attachment.base64 ||
+    !attachment.uploadId
+  ) {
+    return;
+  }
+
+  const batchId = withdrawalBatchId;
+  attachment.status = 'uploading';
+  attachment.message = 'กำลังอัปโหลดรูปใบ PR...';
+  renderPrAttachment();
+  updateSubmitAvailability();
+
+  try {
+    const result = await sendBackendRequest('uploadWithdrawalPr', {
+      withdrawalBatchId: batchId,
+      prUploadId: attachment.uploadId,
+      photoMimeType: 'image/jpeg',
+      photoBase64: attachment.base64
+    });
+
+    if (attachment !== prAttachment || batchId !== withdrawalBatchId) {
+      return;
+    }
+
+    if (!result.uploaded) {
+      attachment.status = 'error';
+      attachment.message = result.message || 'อัปโหลดรูปใบ PR ไม่สำเร็จ';
+    } else if (!result.pr || !DRIVE_FILE_ID_PATTERN.test(result.pr.file_id)) {
+      attachment.status = 'error';
+      attachment.message = 'ระบบไม่ส่งรหัสรูปใบ PR กลับมา กรุณาลองอัปโหลดอีกครั้ง';
+    } else {
+      attachment.fileId = result.pr.file_id;
+      attachment.base64 = '';
+      attachment.status = 'uploaded';
+      attachment.message = result.idempotent
+        ? 'รูปใบ PR นี้ถูกบันทึกไว้แล้ว'
+        : 'อัปโหลดรูปใบ PR สำเร็จ';
+    }
+  } catch (error) {
+    console.error('PR image upload failed:', error);
+
+    if (attachment === prAttachment && batchId === withdrawalBatchId) {
+      attachment.status = 'error';
+      attachment.message = `${error.message} กรุณาลองอัปโหลดอีกครั้งหรือลบรูป`;
+    }
+  }
+
+  if (attachment === prAttachment && batchId === withdrawalBatchId) {
+    renderPrAttachment();
+    updateSubmitAvailability();
+  }
+}
+
+function removePrImage() {
+  if (
+    isSubmitting || pendingSubmission ||
+    ['processing', 'uploading'].includes(prAttachment.status)
+  ) {
+    return;
+  }
+
+  releasePrPreviewUrl();
+  prAttachment = createEmptyPrAttachment();
+  userInterface.prPhotoInput.value = '';
+  renderPrAttachment();
+  updateSubmitAvailability();
+}
+
+function renderPrAttachment() {
+  const isUploading = ['processing', 'uploading'].includes(prAttachment.status);
+  const isLocked = isSubmitting || Boolean(pendingSubmission);
+
+  userInterface.prPhotoButton.disabled = isLocked || isUploading;
+  userInterface.prPhotoButton.textContent = prAttachment.previewUrl
+    ? 'ถ่ายรูปใบ PR ใหม่'
+    : 'ถ่ายรูปใบ PR';
+  userInterface.prRetryButton.classList.toggle(
+    'hidden',
+    prAttachment.status !== 'error' || !prAttachment.base64
+  );
+  userInterface.prRetryButton.disabled = isLocked;
+  userInterface.prRemoveButton.classList.toggle(
+    'hidden',
+    prAttachment.status === 'none'
+  );
+  userInterface.prRemoveButton.disabled = isLocked || isUploading;
+  userInterface.prDocumentCode.disabled = isLocked;
+
+  if (prAttachment.previewUrl) {
+    userInterface.prPreview.src = prAttachment.previewUrl;
+    userInterface.prPreview.classList.remove('hidden');
+  } else {
+    userInterface.prPreview.removeAttribute('src');
+    userInterface.prPreview.classList.add('hidden');
+  }
+
+  const statusType = prAttachment.status === 'error'
+    ? 'error'
+    : prAttachment.status === 'uploaded' ? 'success' : '';
+  setOperationStatus(userInterface.prStatus, prAttachment.message, statusType);
+}
+
+function getPrDocumentCodeError() {
+  const code = userInterface.prDocumentCode.value.trim();
+
+  return code.length > 100 || /^[=+\-@]/.test(code) ||
+    /[\r\n\u0000-\u001f]/.test(code)
+    ? 'รหัสเอกสาร PR ไม่ถูกต้องหรือยาวเกิน 100 ตัวอักษร'
+    : '';
+}
+
+function handlePrDocumentCodeInput() {
+  if (!isSubmitting && !pendingSubmission) {
+    const validationMessage = getPrDocumentCodeError();
+
+    setOperationStatus(
+      userInterface.prCodeStatus,
+      validationMessage,
+      validationMessage ? 'error' : ''
+    );
+    updateSubmitAvailability();
+  }
+}
+
 async function uploadItemPhoto(item) {
   if (!item.photoBase64 || !item.photoUploadId) {
     return;
@@ -458,7 +665,7 @@ async function uploadItemPhoto(item) {
 function clearItemPhoto(serialNumber) {
   const item = draftItems.get(serialNumber);
 
-  if (!item || isSubmitting || item.photoStatus === 'uploading') {
+  if (!item || isSubmitting || pendingSubmission || item.photoStatus === 'uploading') {
     return;
   }
 
@@ -480,7 +687,7 @@ function clearItemPhoto(serialNumber) {
 function removeDraftItem(serialNumber) {
   const item = draftItems.get(serialNumber);
 
-  if (!item || isSubmitting || item.photoStatus === 'uploading') {
+  if (!item || isSubmitting || pendingSubmission || item.photoStatus === 'uploading') {
     return;
   }
 
@@ -550,7 +757,8 @@ function createDraftItemCard(item) {
 
   photoButton.type = 'button';
   photoButton.className = 'photo-button';
-  photoButton.disabled = isSubmitting || item.photoStatus === 'uploading';
+  photoButton.disabled = isSubmitting || Boolean(pendingSubmission) ||
+    item.photoStatus === 'uploading';
 
   if (item.photoStatus === 'error' && item.photoBase64) {
     photoButton.textContent = 'ลองอัปโหลดอีกครั้ง';
@@ -565,7 +773,7 @@ function createDraftItemCard(item) {
   clearPhotoButton.type = 'button';
   clearPhotoButton.className = 'clear-photo-button';
   clearPhotoButton.textContent = 'ลบรูป';
-  clearPhotoButton.disabled = isSubmitting ||
+  clearPhotoButton.disabled = isSubmitting || Boolean(pendingSubmission) ||
     item.photoStatus === 'uploading' ||
     (!item.photoFileId && !item.photoBase64 && !item.photoPreviewUrl);
   clearPhotoButton.addEventListener('click', () => {
@@ -575,7 +783,8 @@ function createDraftItemCard(item) {
   removeButton.type = 'button';
   removeButton.className = 'remove-item-button';
   removeButton.textContent = 'นำรายการนี้ออก';
-  removeButton.disabled = isSubmitting || item.photoStatus === 'uploading';
+  removeButton.disabled = isSubmitting || Boolean(pendingSubmission) ||
+    item.photoStatus === 'uploading';
   removeButton.addEventListener('click', () => {
     removeDraftItem(item.serial_num);
   });
@@ -590,14 +799,24 @@ function updateSubmitAvailability() {
   const allPhotosUploaded = items.length > 0 && items.every((item) => {
     return item.photoStatus === 'uploaded' && item.photoFileId;
   });
+  const prIsReady = ['none', 'uploaded'].includes(prAttachment.status);
 
   userInterface.submitBatchButton.disabled =
-    isSubmitting || !allPhotosUploaded;
-  userInterface.newBatchButton.disabled = isSubmitting;
+    isSubmitting || Boolean(pendingSubmission) ||
+    !allPhotosUploaded || !prIsReady ||
+    Boolean(getPrDocumentCodeError());
+  userInterface.newBatchButton.disabled = isSubmitting ||
+    Boolean(pendingSubmission);
+  renderPrAttachment();
 }
 
 function handleBatchSubmission() {
-  if (isSubmitting || draftItems.size === 0) {
+  if (
+    isSubmitting ||
+    draftItems.size === 0 ||
+    !['none', 'uploaded'].includes(prAttachment.status) ||
+    getPrDocumentCodeError()
+  ) {
     return;
   }
 
@@ -605,6 +824,8 @@ function handleBatchSubmission() {
     pendingSubmission = {
       clientRequestId: createRequestIdentifier('WDR-REQ'),
       withdrawalBatchId: withdrawalBatchId,
+      prDocumentCode: userInterface.prDocumentCode.value.trim(),
+      prDriveFileId: prAttachment.fileId,
       items: Array.from(draftItems.values()).map((item) => ({
         serialNum: item.serial_num,
         photoDriveFileId: item.photoFileId
@@ -655,6 +876,10 @@ async function submitPendingBatch() {
       return;
     }
 
+    if (!error.retryable) {
+      pendingSubmission = null;
+    }
+
     setWorkflowBusy(false);
     setOperationStatus(
       userInterface.submissionStatus,
@@ -666,8 +891,6 @@ async function submitPendingBatch() {
       userInterface.submissionRetryMessage.textContent =
         `${error.message} ระบบจะใช้รหัสคำขอเดิมเมื่อส่งอีกครั้ง`;
       userInterface.submissionRetryPanel.classList.remove('hidden');
-    } else {
-      pendingSubmission = null;
     }
   }
 }
@@ -757,7 +980,7 @@ function setScannerBusy(isBusy) {
 
 function setWorkflowBusy(busy) {
   isSubmitting = busy;
-  setScannerBusy(busy);
+  setScannerBusy(busy || Boolean(pendingSubmission));
   renderDraftItems();
 }
 
@@ -811,15 +1034,30 @@ function releasePhotoPreviewUrls() {
   });
 }
 
+function releasePrPreviewUrl() {
+  if (prAttachment.previewUrl) {
+    URL.revokeObjectURL(prAttachment.previewUrl);
+  }
+}
+
 function confirmNewBatch() {
-  const confirmed = draftItems.size === 0 || window.confirm(
+  const hasDraft = draftItems.size > 0 ||
+    Boolean(userInterface.prDocumentCode.value.trim()) ||
+    prAttachment.status !== 'none';
+  const confirmed = !hasDraft || window.confirm(
     'ยกเลิกรอบเบิกนี้และล้างรายการทั้งหมดบนหน้าจอหรือไม่?\n' +
     'ข้อมูลที่ส่งสำเร็จแล้วจะไม่ถูกลบ'
   );
 
   if (confirmed) {
     startWithdrawalBatch();
+    userInterface.prCard.scrollIntoView({ behavior: 'smooth' });
   }
+}
+
+function startNextWithdrawalBatch() {
+  startWithdrawalBatch();
+  userInterface.prCard.scrollIntoView({ behavior: 'smooth' });
 }
 
 // Customer navigation must not discard an unsent scanned batch silently.
@@ -829,8 +1067,12 @@ function confirmLeavingDraft(event) {
     return;
   }
 
-  const hasUnsentDraft = draftItems.size > 0 &&
-    userInterface.successCard.classList.contains('hidden');
+  const hasUnsentDraft =
+    userInterface.successCard.classList.contains('hidden') && (
+      draftItems.size > 0 ||
+      Boolean(userInterface.prDocumentCode.value.trim()) ||
+      prAttachment.status !== 'none'
+    );
 
   if (!hasUnsentDraft) {
     return;
@@ -846,7 +1088,16 @@ function confirmLeavingDraft(event) {
 }
 
 window.addEventListener('load', initializeWithdrawalPage);
-window.addEventListener('beforeunload', releasePhotoPreviewUrls);
+window.addEventListener('beforeunload', () => {
+  releasePhotoPreviewUrls();
+  releasePrPreviewUrl();
+});
+userInterface.prDocumentCode.addEventListener('input', handlePrDocumentCodeInput);
+userInterface.prPhotoButton.addEventListener('click', openPrPhotoPicker);
+userInterface.prPhotoInput.addEventListener('change', handlePrPhotoSelection);
+userInterface.prRetryButton.addEventListener('click', () => uploadPrImage());
+userInterface.prRemoveButton.addEventListener('click', removePrImage);
+userInterface.prContinueButton.addEventListener('click', focusScannerInput);
 document.querySelectorAll('.customer-navigation a').forEach((link) => {
   link.addEventListener('click', confirmLeavingDraft);
 });
@@ -855,4 +1106,4 @@ userInterface.photoInput.addEventListener('change', handlePhotoSelection);
 userInterface.submitBatchButton.addEventListener('click', handleBatchSubmission);
 userInterface.submissionRetryButton.addEventListener('click', submitPendingBatch);
 userInterface.newBatchButton.addEventListener('click', confirmNewBatch);
-userInterface.nextBatchButton.addEventListener('click', startWithdrawalBatch);
+userInterface.nextBatchButton.addEventListener('click', startNextWithdrawalBatch);

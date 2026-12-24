@@ -29,6 +29,7 @@ backend confirms that the account is active in `CONFIG : อีเมลที�
 
 ```text
 Google sign-in
+    -> Optionally enter PR document code and photograph the PR
     -> Scan serial
     -> Show matched tire
     -> Take photo
@@ -47,6 +48,8 @@ instead of rebuilding quantities from the browser draft.
 Customer input is limited to:
 
 ```text
+pr_document_code (optional, once per batch)
+pr_image (optional, once per batch)
 serial_num
 photo
 ```
@@ -101,14 +104,17 @@ connection-failure states have explicit messages and a reload button.
 Only `RECEIVED` tires appear as available stock. Customer identity is resolved
 by the backend; the browser does not submit a customer ID for this query.
 
-## Return placeholder and optional PR
+## Return placeholder
 
 The return destination is visible to customer withdrawal accounts but clearly
 states that returns cannot be recorded yet. It contains no scanner or submit
 button. The future return actor is a withdrawal-authorized customer user.
 
-One optional PR image per withdrawal submission is a provisional design idea.
-No upload control is shown until its workflow and storage rules are agreed.
+The optional PR panel appears above the withdrawal scanner. It has a text box
+for the PR document code and one camera/image control with a preview, upload
+status, retry, and remove action. The customer can leave either or both PR
+fields blank. The panel never replaces the required per-tire photo. A selected
+PR image that fails to upload remains visible until retried or removed.
 
 ## Receiving screen
 
@@ -162,6 +168,7 @@ The ADMIN account-management screen shows:
 The ERP-confirmation screen shows:
 
 - Pending withdrawal batches.
+- An optional batch PR code and photo link when the customer supplied them.
 - Customer code and name.
 - Grouped product lines and quantities.
 - Submission timestamp.

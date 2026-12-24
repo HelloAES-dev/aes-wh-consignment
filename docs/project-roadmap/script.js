@@ -148,7 +148,13 @@ const roadmapPhases = [
         id: 'customer-pr-decision',
         title: 'Decide the optional PR document rule',
         detail:
-          'Confirm whether one PR belongs to each withdrawal submission before adding an upload control.'
+          'One optional PR code and image belong to one withdrawal batch; the customer may supply either field.'
+      },
+      {
+        id: 'customer-pr-implementation',
+        title: 'Add optional PR code and image before scanning',
+        detail:
+          'Upload one PR image to the company Drive, save its reference on the batch rows, and verify the flow on mobile.'
       }
     ]
   },

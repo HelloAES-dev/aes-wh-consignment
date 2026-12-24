@@ -146,6 +146,8 @@ function createAdminWithdrawalBatchSummary(records) {
     withdrawal_batch_id: firstRecord.withdrawal_batch_id,
     customer_id: firstRecord.customer_id,
     customer_name_snapshot: firstRecord.customer_name_snapshot,
+    pr_document_code: firstRecord.pr_document_code || '',
+    pr_drive_url: firstRecord.pr_drive_url || '',
     submitted_at: firstRecord.submitted_at,
     request_status: firstRecord.request_status,
     chat_notification_status: resolveBatchChatNotificationStatus(records),

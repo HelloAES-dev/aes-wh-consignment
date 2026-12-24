@@ -45,9 +45,14 @@ function authorizeBackendServices() {
   const withdrawalPhotoFolderId = getRequiredScriptProperty(
     'WITHDRAWAL_PHOTO_FOLDER_ID'
   );
-  const withdrawalPhotoFolder = getWithdrawalPhotoFolderMetadata(
+  const withdrawalPhotoFolder = getDriveFolderMetadata(
     withdrawalPhotoFolderId
   );
+  const prFolderId = PropertiesService.getScriptProperties()
+    .getProperty('WITHDRAWAL_PR_FOLDER_ID');
+  const prFolder = prFolderId
+    ? getDriveFolderMetadata(prFolderId.trim())
+    : null;
   const authorizationInfo = ScriptApp.getAuthorizationInfo(
     ScriptApp.AuthMode.FULL,
     requiredScopes
@@ -59,7 +64,9 @@ function authorizeBackendServices() {
     ),
     authorized_scopes: authorizationInfo.getAuthorizedScopes(),
     withdrawal_photo_folder_id: withdrawalPhotoFolder.id,
-    withdrawal_photo_folder_name: withdrawalPhotoFolder.name
+    withdrawal_photo_folder_name: withdrawalPhotoFolder.name,
+    pr_folder_id: prFolder ? prFolder.id : '',
+    pr_folder_name: prFolder ? prFolder.name : ''
   }));
 
   return {
@@ -67,7 +74,9 @@ function authorizeBackendServices() {
     external_request_status: tokenInfoResponse.getResponseCode(),
     spreadsheet_name: spreadsheet.getName(),
     withdrawal_photo_folder_id: withdrawalPhotoFolder.id,
-    withdrawal_photo_folder_name: withdrawalPhotoFolder.name
+    withdrawal_photo_folder_name: withdrawalPhotoFolder.name,
+    pr_folder_id: prFolder ? prFolder.id : '',
+    pr_folder_name: prFolder ? prFolder.name : ''
   };
 }
 
@@ -189,6 +198,11 @@ function doPost(event) {
       case 'uploadWithdrawalPhoto':
         return handleWithdrawalAction(authorizedUser, function () {
           return uploadWithdrawalPhoto(payload, authorizedUser);
+        });
+
+      case 'uploadWithdrawalPr':
+        return handleWithdrawalAction(authorizedUser, function () {
+          return uploadWithdrawalPr(payload, authorizedUser);
         });
 
       default:

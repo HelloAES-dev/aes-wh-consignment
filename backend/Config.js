@@ -5,6 +5,7 @@
  * - SPREADSHEET_ID
  * - GOOGLE_CLIENT_ID
  * - WITHDRAWAL_PHOTO_FOLDER_ID
+ * - WITHDRAWAL_PR_FOLDER_ID (required when a customer uploads a PR image)
  * - GOOGLE_CHAT_WEBHOOK_URL
  * - ADMIN_ERP_BASE_URL
  */

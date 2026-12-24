@@ -138,6 +138,10 @@ chat_notified_at
 chat_message_name
 admin_notes
 updated_at
+pr_document_code
+pr_drive_file_id
+pr_drive_url
+pr_uploaded_at
 ```
 
 Recommended `request_status` values:
@@ -158,6 +162,15 @@ not permission that the customer must wait for before using the tire.
 customer. The backend uses that value to create one grouped Google Chat order
 notification and calculates product quantities from the rows in the batch.
 There is no additional order-summary sheet in the first version.
+
+One optional customer PR belongs to the complete withdrawal batch, not to an
+individual tire. `pr_document_code` is text and may be supplied without an
+image; the image may also be supplied without a code. When present, the same
+PR code and verified Drive metadata are copied to every serial row in that
+batch. All four fields stay blank when the PR step is skipped. The image is
+stored in the company folder configured by `WITHDRAWAL_PR_FOLDER_ID`; the
+Sheet stores only its Drive ID, URL, and upload time. Existing rows remain
+blank in these new columns.
 
 One batch-level `client_request_id` is stored on every row in that batch. A
 retry with the same ID returns the existing batch rows instead of writing or

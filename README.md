@@ -63,8 +63,8 @@ Warehouse shipment
 - Customer stock is a read-only view of `RECEIVED` tires filtered by the
   authenticated customer's ID. The return page is an informational placeholder
   and cannot change inventory.
-- A PR attachment per withdrawal submission remains a design decision and is
-  not collected by the current prototype.
+- One optional PR code and image can be attached to a withdrawal batch before
+  scanning tires; the required per-tire photos remain separate.
 
 Required Apps Script properties:
 
@@ -72,12 +72,15 @@ Required Apps Script properties:
 SPREADSHEET_ID
 GOOGLE_CLIENT_ID
 WITHDRAWAL_PHOTO_FOLDER_ID
+WITHDRAWAL_PR_FOLDER_ID
 GOOGLE_CHAT_WEBHOOK_URL
 ADMIN_ERP_BASE_URL
 ```
 
 `WITHDRAWAL_PHOTO_FOLDER_ID` identifies the company Drive folder that is
 allowed to store withdrawal photos. The backend rejects files outside it.
+`WITHDRAWAL_PR_FOLDER_ID` identifies a separate company Drive folder for
+optional customer PR images. Set it before using the PR upload control.
 `GOOGLE_CHAT_WEBHOOK_URL` must contain the rotated incoming webhook and must
 never be committed to source control. `ADMIN_ERP_BASE_URL` is the deployed
 Admin queue URL placed on each Chat card.

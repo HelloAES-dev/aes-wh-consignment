@@ -63,6 +63,70 @@
   white-space: nowrap;
 }
 
+/* ---------- Optional customer PR before scanning ---------- */
+
+.pr-card {
+  margin-bottom: 16px;
+  border-top: 4px solid #7a4cc2;
+}
+
+.pr-card h2 {
+  margin: 4px 0 0;
+}
+
+.pr-introduction {
+  margin: 6px 0 16px;
+  color: var(--text-muted);
+}
+
+.pr-card > input {
+  width: 100%;
+}
+
+.pr-photo-area {
+  margin-top: 16px;
+}
+
+.pr-preview {
+  display: block;
+  width: min(100%, 240px);
+  max-height: 160px;
+  margin-bottom: 10px;
+  object-fit: contain;
+  background: #f5f7fa;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.pr-preview.hidden {
+  display: none;
+}
+
+.pr-photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pr-photo-actions button,
+.pr-continue-button {
+  min-height: 44px;
+}
+
+.pr-photo-actions .hidden {
+  display: none;
+}
+
+.pr-continue-button {
+  padding: 9px 16px;
+  margin-top: 8px;
+  color: #ffffff;
+  font-weight: 600;
+  background: var(--accent-blue);
+  border: 1px solid var(--accent-blue);
+  border-radius: 8px;
+}
+
 /* ---------- Scanner and batch actions ---------- */
 
 .scanner-card {

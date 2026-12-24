@@ -225,6 +225,7 @@ function createPendingBatchCard(batch) {
   const totalRow = document.createElement('div');
   const totalLabel = document.createElement('strong');
   const totalValue = document.createElement('strong');
+  const prDetails = createBatchPrDetails(batch);
   const details = createBatchDetails(batch);
   const approvalButton = document.createElement('button');
 
@@ -276,16 +277,43 @@ function createPendingBatchCard(batch) {
     openApprovalDialog(batch);
   });
 
-  card.append(
-    headingRow,
-    metadata,
-    products,
-    totalRow,
-    details,
-    approvalButton
-  );
+  card.append(headingRow, metadata, products, totalRow);
+
+  if (prDetails) {
+    card.append(prDetails);
+  }
+
+  card.append(details, approvalButton);
 
   return card;
+}
+
+// A PR is batch-level, so show its code and image once per Admin order card.
+function createBatchPrDetails(batch) {
+  const code = String(batch.pr_document_code || '').trim();
+  const photoUrl = getSafeDrivePhotoUrl(batch.pr_drive_url);
+
+  if (!code && !photoUrl) {
+    return null;
+  }
+
+  const section = document.createElement('div');
+  const label = document.createElement('strong');
+
+  section.className = 'batch-pr-details';
+  label.textContent = `ใบ PR${code ? ` · ${code}` : ''}`;
+  section.append(label);
+
+  if (photoUrl) {
+    const photoLink = document.createElement('a');
+    photoLink.href = photoUrl;
+    photoLink.target = '_blank';
+    photoLink.rel = 'noopener noreferrer';
+    photoLink.textContent = 'ดูรูปใบ PR';
+    section.append(photoLink);
+  }
+
+  return section;
 }
 
 // Show notification delivery separately from the ERP approval state. A Chat

@@ -27,6 +27,9 @@ In the current phase:
 - Apps Script validates permissions and business rules.
 - The web application is the controlled user interface.
 - Photos are stored in company Google Drive or Shared Drive.
+- Optional PR code and image belong to a withdrawal batch, while required tire
+  photos belong to individual serial items. Preserve this distinction in the
+  future database tables and object storage.
 - Google Chat is a notification destination, not the source of truth.
 
 This architecture is appropriate for the current deadline and team workflow.

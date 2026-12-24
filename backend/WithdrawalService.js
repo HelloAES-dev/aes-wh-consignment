@@ -218,12 +218,26 @@ function submitWithdrawalBatch(payload, authorizedUser) {
       };
     }
 
+    const prResolution = resolveWithdrawalPr(request, authorizedUser);
+
+    if (!prResolution.valid) {
+      return {
+        success: true,
+        accepted: false,
+        idempotent: false,
+        code: 'WITHDRAWAL_PR_REJECTED',
+        message: prResolution.message,
+        issues: []
+      };
+    }
+
     const timestamp = new Date();
     const withdrawalRecords = createWithdrawalRecords(
       request,
       photoResolution.items,
       authorizedUser,
-      timestamp
+      timestamp,
+      prResolution
     );
 
     updateConsignmentsAsWithdrawn(
@@ -257,6 +271,12 @@ function normalizeWithdrawalRequest(payload) {
     ).trim(),
     withdrawal_batch_id: String(
       payload.withdrawalBatchId || payload.withdrawal_batch_id || ''
+    ).trim(),
+    pr_document_code: String(
+      payload.prDocumentCode || payload.pr_document_code || ''
+    ).trim(),
+    pr_drive_file_id: String(
+      payload.prDriveFileId || payload.pr_drive_file_id || ''
     ).trim(),
     items: rawItems.map(function (item) {
       const safeItem = item && typeof item === 'object' ? item : {};
@@ -298,6 +318,31 @@ function validateWithdrawalRequest(request) {
       success: false,
       code: 'INVALID_WITHDRAWAL_BATCH_SIZE',
       message: `กรุณาส่งรายการตั้งแต่ 1 ถึง ${MAX_WITHDRAWAL_BATCH_ITEMS} เส้น`
+    };
+  }
+
+  // A PR number is plain text, but formula-like or multiline values must not
+  // be written into a Google Sheet cell as executable content.
+  if (
+    request.pr_document_code.length > 100 ||
+    /^[=+\-@]/.test(request.pr_document_code) ||
+    /[\r\n\u0000-\u001f]/.test(request.pr_document_code)
+  ) {
+    return {
+      success: false,
+      code: 'INVALID_PR_DOCUMENT_CODE',
+      message: 'รหัสเอกสาร PR ไม่ถูกต้องหรือยาวเกิน 100 ตัวอักษร'
+    };
+  }
+
+  if (
+    request.pr_drive_file_id &&
+    !DRIVE_FILE_ID_PATTERN.test(request.pr_drive_file_id)
+  ) {
+    return {
+      success: false,
+      code: 'INVALID_PR_FILE_ID',
+      message: 'ข้อมูลรูปใบ PR ไม่ถูกต้อง กรุณาอัปโหลดอีกครั้ง'
     };
   }
 
@@ -426,7 +471,8 @@ function createWithdrawalRecords(
   request,
   resolvedItems,
   authorizedUser,
-  timestamp
+  timestamp,
+  prResolution
 ) {
   return resolvedItems.map(function (item) {
     return {
@@ -457,7 +503,11 @@ function createWithdrawalRecords(
       chat_notified_at: '',
       chat_message_name: '',
       admin_notes: '',
-      updated_at: timestamp
+      updated_at: timestamp,
+      pr_document_code: request.pr_document_code,
+      pr_drive_file_id: prResolution.file_id,
+      pr_drive_url: prResolution.file_url,
+      pr_uploaded_at: prResolution.uploaded_at
     };
   });
 }
@@ -522,6 +572,11 @@ function appendWithdrawalRecords(withdrawalLog, records) {
   });
   const nextRow = Math.max(withdrawalLog.sheet.getLastRow() + 1, 2);
 
+  // Format PR codes as text so leading zeroes survive the Sheet write.
+  withdrawalLog.sheet
+    .getRange(nextRow, withdrawalLog.columns.pr_document_code + 1, rows.length, 1)
+    .setNumberFormat('@');
+
   withdrawalLog.sheet
     .getRange(nextRow, 1, rows.length, withdrawalLog.headers.length)
     .setValues(rows);
@@ -542,6 +597,8 @@ function createWithdrawalResponse(records, idempotent) {
       withdrawal_batch_id: firstRecord.withdrawal_batch_id,
       customer_id: firstRecord.customer_id,
       customer_name_snapshot: firstRecord.customer_name_snapshot,
+      pr_document_code: firstRecord.pr_document_code || '',
+      pr_drive_url: firstRecord.pr_drive_url || '',
       submitted_at: firstRecord.submitted_at,
       request_status: firstRecord.request_status,
       chat_notification_status: firstRecord.chat_notification_status,
@@ -596,6 +653,13 @@ function isSameWithdrawalRequest(records, request, authorizedUser) {
       );
     })
   ) {
+    return false;
+  }
+
+  if (records.some(function (record) {
+    return (record.pr_document_code || '') !== request.pr_document_code ||
+      (record.pr_drive_file_id || '') !== request.pr_drive_file_id;
+  })) {
     return false;
   }
 

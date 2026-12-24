@@ -108,9 +108,14 @@ The backend is authoritative. The browser may collect input, but it must not dec
 4. The return page is a placeholder. It has no scan, submit, or write action.
    A future return will be confirmed by a user with withdrawal access, with
    an auditable transaction linked to the original withdrawal.
-5. An optional PR image is proposed for each withdrawal submission, but its
-   exact requirement and storage rules remain undecided. The current flow
-   does not collect it.
+5. One optional PR code and one optional PR image may be entered before the
+   customer scans tires. Each field can be provided independently and belongs
+   to the complete withdrawal batch.
+6. A selected PR image must either upload successfully or be removed before
+   submission. An upload failure must not silently discard that selection.
+7. The backend verifies any submitted PR file against the configured company
+   Drive folder, customer, and batch. A retry with the same client request ID
+   must keep the original PR code and file reference.
 
 ## Withdrawal and warranty papers
 

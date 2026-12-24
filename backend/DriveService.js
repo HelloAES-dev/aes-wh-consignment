@@ -191,7 +191,7 @@ function findWithdrawalPhotoByUploadId(photoUploadId, fileName) {
       pageSize: 2,
       includeItemsFromAllDrives: true,
       supportsAllDrives: true,
-      fields: `files(${getWithdrawalPhotoDriveFields()})`
+      fields: `files(${getDriveFileFields()})`
     });
     const files = result.files || [];
 
@@ -204,11 +204,11 @@ function findWithdrawalPhotoByUploadId(photoUploadId, fileName) {
     // Fall back to the built-in folder service when Advanced Drive
     // authorization is unavailable in the deployed web-app runtime.
     console.warn('Advanced Drive photo lookup unavailable:', error);
-    return findWithdrawalPhotoByNameWithDriveApp(folderId, fileName);
+    return findDriveFileByName(folderId, fileName);
   }
 }
 
-function findWithdrawalPhotoByNameWithDriveApp(folderId, fileName) {
+function findDriveFileByName(folderId, fileName) {
   const folder = DriveApp.getFolderById(folderId);
   const files = folder.getFilesByName(fileName);
 
@@ -249,7 +249,7 @@ function isSameWithdrawalPhotoUpload(
   return file.name === fileName;
 }
 
-function getWithdrawalPhotoDriveFields() {
+function getDriveFileFields() {
   return 'id,name,mimeType,webViewLink,createdTime,parents,trashed,appProperties';
 }
 
@@ -297,7 +297,7 @@ function createWithdrawalPhotoFile(
       photoBlob,
       {
         supportsAllDrives: true,
-        fields: getWithdrawalPhotoDriveFields()
+        fields: getDriveFileFields()
       }
     );
   } catch (error) {
@@ -329,7 +329,7 @@ function normalizeDriveAppFile(file, folderId) {
   };
 }
 
-function getWithdrawalPhotoFolderMetadata(folderId) {
+function getDriveFolderMetadata(folderId) {
   try {
     return Drive.Files.get(folderId, {
       supportsAllDrives: true,
@@ -356,11 +356,11 @@ function resolveWithdrawalPhotos(items) {
   const issues = [];
 
   // Confirm the Shared Drive folder exists before validating individual files.
-  getWithdrawalPhotoFolderMetadata(folderId);
+  getDriveFolderMetadata(folderId);
 
   items.forEach(function (item) {
     try {
-      const file = getWithdrawalPhotoFile(
+      const file = getDriveFileMetadata(
         item.photo_drive_file_id,
         folderId
       );
@@ -418,11 +418,11 @@ function resolveWithdrawalPhotos(items) {
   };
 }
 
-function getWithdrawalPhotoFile(fileId, folderId) {
+function getDriveFileMetadata(fileId, folderId) {
   try {
     return Drive.Files.get(fileId, {
       supportsAllDrives: true,
-      fields: getWithdrawalPhotoDriveFields()
+      fields: getDriveFileFields()
     });
   } catch (error) {
     console.warn('Advanced Drive photo metadata unavailable:', error);

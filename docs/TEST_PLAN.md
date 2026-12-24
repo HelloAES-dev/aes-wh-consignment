@@ -83,6 +83,13 @@ completed before production deployment.
 | WDR-020 | User clicks `ยกเลิกรอบเบิก` | The complete unsent draft batch is cleared | NOT_RUN |
 | WDR-021 | A multi-product batch submits successfully | Completion card shows saved customer, grouped products, quantities, total, and Bangkok submission time | NOT_RUN |
 | WDR-022 | A submitted batch response is retried | Completion card uses the saved batch summary and time without duplicating quantities | NOT_RUN |
+| WDR-023 | Customer skips PR code and PR image | Withdrawal succeeds; four PR columns remain blank | NOT_RUN |
+| WDR-024 | Customer enters only a PR code | Same text code appears on every batch row; image fields remain blank | NOT_RUN |
+| WDR-025 | Customer uploads only a PR image | Verified Drive ID, URL, and time appear on every batch row | NOT_RUN |
+| WDR-026 | Selected PR image upload fails | Submit stays disabled until the image is retried or removed | NOT_RUN |
+| WDR-027 | PR image is replaced or removed | Only the current batch PR changes; required tire photos remain intact | NOT_RUN |
+| WDR-028 | A submitted request is retried with different PR details | Backend rejects the idempotency-key conflict without adding rows | NOT_RUN |
+| WDR-029 | PR file belongs to another customer, batch, or folder | Backend rejects the batch before changing inventory | NOT_RUN |
 
 The first complete withdrawal test was manually verified on 2026-11-23 using
 the deployed mobile page and the Google Sheets backend. Test serial `TN03500014`
